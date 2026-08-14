@@ -1,0 +1,107 @@
+/* ============================================================
+ * ERZEUGT — nicht von Hand editieren.
+ *
+ * Quelle:  tokens/tokens.json  in @viere/ui
+ * Neu bauen:  npm run tokens          (im Paket)
+ * Drift prüfen:  npm run tokens:check
+ *
+ * Viere Farbsystem „Tinte" — VIERE-DESIGN-001
+ * Kühl = Viere, aktiv, positiv, hinzugefügt · warm = Aufmerksamkeit, Verlust, Gefahr.
+ * Stufe 1 — Farbe trägt Identität, primäre Aktion und „läuft"; Navigation und Auswahl tragen Gewicht.
+ *
+ * Ziel: Tailwind v4 (@theme)
+ * ============================================================ */
+
+@theme {
+  --color-background: #f8f5ee;
+  --color-foreground: #1c1813;
+  --color-card: #fffdf9;
+  --color-card-foreground: #1c1813;
+  --color-muted: #efe9dd;
+  --color-muted-foreground: #6e6558;
+  --color-border: #e6dfd2;
+  --color-input: #a08b6b;
+  --color-selection: rgba(0,0,0,.045);
+  --color-primary: #305d98;
+  --color-primary-hover: #2a5288;
+  --color-primary-foreground: #ffffff;
+  --color-ring: #305d98;
+  --color-warning: #93682f;
+  --color-warning-surface: rgba(147,104,47,.11);
+  --color-destructive: #b05645;
+  --color-destructive-surface: rgba(176,86,69,.10);
+  --color-positive: #266d61;
+  --color-positive-surface: rgba(38,109,97,.11);
+  --color-severity-high: #9c613a;
+  --color-diff-added: #266d61;
+  --color-diff-added-surface: rgba(38,109,97,.10);
+  --color-diff-removed: #8c5239;
+  --color-diff-removed-surface: rgba(140,82,57,.10);
+  --color-category-1: #266d61;
+  --color-category-2: #6054af;
+  --color-category-3: #804c9a;
+}
+
+@layer base {
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --color-background: #191410;
+      --color-foreground: #f4ede0;
+      --color-card: #241d16;
+      --color-card-foreground: #f4ede0;
+      --color-muted: #2a2219;
+      --color-muted-foreground: #b3a58f;
+      --color-border: #342c20;
+      --color-input: #706048;
+      --color-selection: rgba(255,255,255,.06);
+      --color-primary: #7da3d6;
+      --color-primary-hover: #93b4e0;
+      --color-primary-foreground: #191410;
+      --color-ring: #7da3d6;
+      --color-warning: #c38a40;
+      --color-warning-surface: rgba(195,138,64,.13);
+      --color-destructive: #c98375;
+      --color-destructive-surface: rgba(201,131,117,.13);
+      --color-positive: #3dae9b;
+      --color-positive-surface: rgba(61,174,155,.13);
+      --color-severity-high: #c18258;
+      --color-diff-added: #3dae9b;
+      --color-diff-added-surface: rgba(61,174,155,.12);
+      --color-diff-removed: #c78f77;
+      --color-diff-removed-surface: rgba(199,143,119,.12);
+      --color-category-1: #3dae9b;
+      --color-category-2: #9d96cd;
+      --color-category-3: #b48ec7;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --color-background: #191410;
+    --color-foreground: #f4ede0;
+    --color-card: #241d16;
+    --color-card-foreground: #f4ede0;
+    --color-muted: #2a2219;
+    --color-muted-foreground: #b3a58f;
+    --color-border: #342c20;
+    --color-input: #706048;
+    --color-selection: rgba(255,255,255,.06);
+    --color-primary: #7da3d6;
+    --color-primary-hover: #93b4e0;
+    --color-primary-foreground: #191410;
+    --color-ring: #7da3d6;
+    --color-warning: #c38a40;
+    --color-warning-surface: rgba(195,138,64,.13);
+    --color-destructive: #c98375;
+    --color-destructive-surface: rgba(201,131,117,.13);
+    --color-positive: #3dae9b;
+    --color-positive-surface: rgba(61,174,155,.13);
+    --color-severity-high: #c18258;
+    --color-diff-added: #3dae9b;
+    --color-diff-added-surface: rgba(61,174,155,.12);
+    --color-diff-removed: #c78f77;
+    --color-diff-removed-surface: rgba(199,143,119,.12);
+    --color-category-1: #3dae9b;
+    --color-category-2: #9d96cd;
+    --color-category-3: #b48ec7;
+  }
+}

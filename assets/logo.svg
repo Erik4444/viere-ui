@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Viere">
+  <!-- ERZEUGT aus tokens.json in @viere/ui — nicht von Hand editieren.
+       Form der Website uebernommen (Erik 2026-08-14); ersetzt die 2x2-Quadrate aus A2.
+       Fassung: statisch hell (die Seite bestimmt den Modus) -->
+  <style>
+    .ink { fill: #1c1813; }
+    .accent { fill: #305d98; }
+  </style>
+  <circle class="d0 ink" cx="18" cy="18" r="6.4" />
+  <circle class="d1 accent" cx="46" cy="18" r="6.4" />
+  <circle class="d2 ink" cx="18" cy="46" r="6.4" />
+  <circle class="d3 ink" cx="46" cy="46" r="6.4" />
+</svg>

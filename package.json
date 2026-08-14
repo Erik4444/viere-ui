@@ -1,0 +1,44 @@
+{
+  "name": "@viere/ui",
+  "version": "0.1.0",
+  "description": "Viere Design System — Farbtoken, Marke und geteilte UI-Primitive für Website, Platform und AIR.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./tokens.css": "./tokens/tokens.css",
+    "./assets/logo.svg": "./assets/logo.svg",
+    "./assets/favicon.svg": "./assets/favicon.svg"
+  },
+  "files": [
+    "dist",
+    "src",
+    "tokens",
+    "assets",
+    "README.md"
+  ],
+  "scripts": {
+    "tokens": "node tokens/build.mjs",
+    "tokens:check": "node tokens/build.mjs --check",
+    "build": "npm run tokens && tsc -p tsconfig.json",
+    "prepare": "npm run build",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^6.0.0"
+  }
+}
