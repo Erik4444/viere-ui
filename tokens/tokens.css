@@ -44,7 +44,7 @@
 
 @layer base {
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
+    :root:not([data-theme="light"]):not([data-color-scheme="light"]) {
       --color-background: #191410;
       --color-foreground: #f4ede0;
       --color-card: #241d16;
@@ -75,7 +75,7 @@
     }
   }
 
-  :root[data-theme="dark"] {
+  :root[data-theme="dark"], :root[data-color-scheme="dark"] {
     --color-background: #191410;
     --color-foreground: #f4ede0;
     --color-card: #241d16;

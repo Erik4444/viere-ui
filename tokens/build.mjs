@@ -108,6 +108,18 @@ const decls = (mode, prefix, aliases) => {
   return lines.join("\n");
 };
 
+/*
+ * Zwei Umschalt-Konventionen im Bestand: AIR und die Website nutzen
+ * `data-theme`, die Platform `data-color-scheme` (ein Boot-Skript setzt es
+ * immer explizit). Die erzeugte Datei bedient beide.
+ *
+ * Wichtig ist die Verneinung in der Media-Query: Ohne `:not(…light)` für
+ * BEIDE Attribute würde ein Nutzer, der in der App hell gewählt hat, bei
+ * dunklem Betriebssystem trotzdem die dunkle Palette bekommen.
+ */
+const LIGHT_GUARD = ':not([data-theme="light"]):not([data-color-scheme="light"])';
+const DARK_SELECTOR = ':root[data-theme="dark"], :root[data-color-scheme="dark"]';
+
 const renderTailwind = () => `${banner("Tailwind v4 (@theme)")}
 @theme {
 ${decls("light", "color-")}
@@ -115,12 +127,12 @@ ${decls("light", "color-")}
 
 @layer base {
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
+    :root${LIGHT_GUARD} {
 ${decls("dark", "color-").replace(/^/gm, "    ")}
     }
   }
 
-  :root[data-theme="dark"] {
+  ${DARK_SELECTOR} {
 ${decls("dark", "color-").replace(/^/gm, "  ")}
   }
 }
@@ -132,12 +144,12 @@ ${decls("light", "", aliases)}
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root${LIGHT_GUARD} {
 ${decls("dark", "", aliases).replace(/^/gm, "  ")}
   }
 }
 
-:root[data-theme="dark"] {
+${DARK_SELECTOR} {
 ${decls("dark", "", aliases)}
 }
 `;
