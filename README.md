@@ -1,90 +1,123 @@
 # @viere/ui
 
-Design System für Viere — **eine Quelle** für Farbe und Marke über Website,
-Platform und AIR.
+Das Design System von [Viere Tech](https://viere.tech) — eine Quelle für Farbe
+und Marke über alle Oberflächen hinweg.
 
-> Vertrag: [VIERE-DESIGN-001](https://github.com/Erik4444/viere/blob/main/plans/decisions/2026-08-14-farbsystem-tinte.md)
-> Stand: 0.1.0 — Token und Marke. Geteilte UI-Primitive folgen (Slice 2).
+Kein Allzweck-Baukasten: Das Paket bedient die Viere-Produkte und ist
+öffentlich, weil es als Git-Dependency installiert wird. Wer mitliest, ist
+willkommen — die Methode dahinter ist übertragbar, die Werte sind es nicht.
 
-## Warum ein Paket und kein Import
-
-Website, Platform und AIR sind eigene Git-Repos und werden von Coolify
-**einzeln** gebaut — ein `file:`-Import über Repo-Grenzen überlebt den
-Container-Build nicht. Deshalb dieselbe Lösung wie bei `@viere/air-sdk`:
-ein eigenes Repo, konsumiert als Git-Dependency. `prepare` baut beim Install.
-
-## Einbinden
+## Installation
 
 ```bash
 npm i github:Erik4444/viere-ui
 ```
 
-**Platform und AIR** (Tailwind v4) — in `globals.css`, direkt nach dem
-Tailwind-Import:
+`prepare` baut beim Install, es braucht also keinen Veröffentlichungsschritt
+und keine Registry.
+
+## Verwendung
+
+**Farben** (Tailwind v4) — in `globals.css`, direkt nach dem Tailwind-Import:
 
 ```css
 @import "tailwindcss";
 @import "@viere/ui/tokens.css";
 ```
 
+Damit stehen alle Token als Utilities bereit: `bg-background`, `text-warning`,
+`border-border`, `bg-diff-added/10` und so weiter. Sie sind **modusabhängig** —
+ein Name deckt hell und dunkel ab, `dark:`-Gegenstücke entfallen.
+
 **Marke** in React:
 
 ```tsx
 import { ViereGlyph, ViereWordmark } from "@viere/ui";
 
-<ViereWordmark />                       // Glyph + „Viere"
-<ViereGlyph title="Viere" />            // nur die Marke, als Bild ausgezeichnet
-<ViereGlyph className="h-4 w-4" />      // dekorativ
+<ViereWordmark />                    // Marke plus Wortbild
+<ViereGlyph title="Viere" />         // als Bild ausgezeichnet
+<ViereGlyph className="h-4 w-4" />   // dekorativ
 ```
 
-Der Glyph erbt `currentColor` für die drei Tinte-Punkte und liest
-`--color-primary` für den Akzentpunkt — er passt sich damit jedem Textkontext
+Der Glyph erbt `currentColor` für die Tinte-Punkte und liest
+`--color-primary` für den Akzentpunkt. Er passt sich damit jedem Textkontext
 und beiden Modi an, ohne Varianten.
 
-**Die Website** hat keinen npm-Build und bekommt ihre Dateien direkt vom
-Generator geschrieben (`website/Frontend/tokens.css`, `public/logo.svg`).
+**Statische Oberflächen** ohne npm-Build bekommen ihre Dateien direkt vom
+Generator geschrieben; die Ziele stehen in `tokens/tokens.json`.
 
-## Die Quelle
+## Das System
 
-`tokens/tokens.json` ist die Wahrheit — 27 Farbtoken plus die Geometrie der
-Marke. Alles andere ist erzeugt und trägt einen Warnhinweis im Kopf.
+**Zwei Achsen.** Kühl trägt Marke, Aktivität und Zuwachs; warm trägt
+Aufmerksamkeit, Verlust und Gefahr. Der Komplementärton zum Markenblau (214°)
+liegt bei etwa 34° — also genau beim Warnton. Die Palette ist deshalb kein
+Sammelsurium, sondern ein Achsenpaar.
+
+**Sparsames Farbbudget.** Farbe trägt Identität, primäre Aktion und „läuft".
+Navigation, Auswahl und Hover tragen Gewicht statt Farbe. Wo der Akzent
+auftaucht, bedeutet er etwas.
+
+**Kein Erfolgsgrün als Signal.** Fertig ist der Normalzustand. Es gibt ein
+gedecktes `positive` als Zustandsmarke — keine Belohnungsfarbe.
+
+**Drei kategoriale Töne, nicht mehr.** Mehr passt nicht kollisionsfrei in das
+kühle Band neben die Marke. Weitere Kategorien werden über Form
+unterschieden, nicht über Farbton — was ohnehin robuster ist.
+
+## Barrierefreiheit ist erzwungen, nicht dokumentiert
+
+Jedes Token kann in `tokens.json` einen Prüfauftrag tragen:
+
+```json
+"primary": { "light": "#305d98", "dark": "#7da3d6",
+             "on": ["background", "card"], "min": 4.5 }
+```
+
+Der Build rechnet den Kontrast nach WCAG 2.1 gegen jeden genannten Grund, in
+beiden Modi — und **verweigert das Schreiben**, wenn eine Schwelle reißt:
+
+```
+✗ Kontrastprüfung fehlgeschlagen:
+   primary (light) auf background: 3.66:1 — verlangt 4.5:1
+   …
+4 Verstöße. Nichts geschrieben.
+```
+
+Damit ist die Eigenschaft nicht das Ergebnis einer sorgfältigen Stunde,
+sondern eine Bedingung, die jede spätere Änderung erfüllen muss.
+
+## Bauen und prüfen
 
 ```bash
 npm run tokens         # alle Ziele schreiben
-npm run tokens:check   # nur auf Drift prüfen (CI)
+npm run tokens:check   # nur auf Drift prüfen, schreibt nichts
 ```
 
-**Der Build erzwingt Barrierefreiheit.** Jedes Token mit `on`/`min` wird gegen
-WCAG 2.1 geprüft; bei Verstoß bricht der Build ab und schreibt nichts. Das ist
-kein Bericht, sondern eine Sperre — gegengeprüft mit dem alten `#0084d6`, das
-erwartungsgemäß mit vier Verstößen abbricht.
-
-## Das System in zwei Sätzen
-
-**Kühl** = Viere, aktiv, positiv, hinzugefügt. **Warm** = Aufmerksamkeit,
-Verlust, Gefahr. Der Komplementärton zu Tinte (214°) liegt bei ~34°, also genau
-beim Amber — die Palette ist ein Zwei-Achsen-System.
-
-**Farbbudget Stufe 1:** Farbe trägt Identität, primäre Aktion und „läuft".
-Navigation, Auswahl und Hover tragen Gewicht statt Farbe.
+`tokens/tokens.json` ist die einzige Quelle — Farbwerte **und** die Geometrie
+der Marke. Alles andere ist erzeugt und trägt einen Warnhinweis im Kopf. Die
+Konsumenten committen ihre erzeugten Dateien mit; `--check` findet es, wenn
+eine Oberfläche abweicht.
 
 ## Zwei Fassungen der Marke
 
 Ein SVG sieht immer nur das **System**-Farbschema, nie das `data-theme` der
-einbettenden Seite. Daraus folgen zwei Ausgaben:
+einbettenden Seite. Daraus folgen zwei Ausgaben — ein Detail, das leicht
+übersehen wird und ein unsichtbares Logo erzeugt:
 
 | Datei | Fassung | wofür |
 |---|---|---|
-| `assets/favicon.svg` | adaptiv | Browser-Leiste — folgt dem System, richtig so |
+| `assets/favicon.svg` | adaptiv | Browser-Leiste, folgt zu Recht dem System |
 | `assets/logo.svg` | statisch hell | Einbettung per `<img>` — die Seite bestimmt den Modus |
-| `<ViereGlyph />` | erbt `currentColor` | inline in React — braucht keine Fassung |
+| `<ViereGlyph />` | erbt `currentColor` | inline in React, braucht keine Fassung |
 
-## Offen
+## Umschalt-Konventionen
 
-- **Slice 2:** geteilte UI-Primitive. Platform (16) und AIR (24) pflegen heute
-  eigene Kopien von `button`, `badge`, `card`, `empty-state` — gleiche
-  Variantennamen, abweichende Implementierung.
-- **Schriftfrage:** Space Grotesk + IBM Plex (Website, AIR) gegen Geist
-  (Platform). Farbunabhängig, noch nicht entschieden.
-- **PNG-Ableitungen** (`favicon.ico`, `logo.png`, `og-image.png`) werden nicht
-  erzeugt — auf dem Entwicklungsrechner fehlt ein SVG-Rasterer.
+Der dunkle Modus greift bei `[data-theme="dark"]` **oder**
+`[data-color-scheme="dark"]`, und die Systemabfrage verneint beide
+Hell-Varianten. Ohne diese Verneinung bekäme jemand, der in der Anwendung hell
+gewählt hat, bei dunklem Betriebssystem trotzdem die dunkle Palette.
+
+## Stand
+
+`0.1.0` — Farbtoken und Marke. Geteilte UI-Primitive sind vorgesehen, aber
+noch nicht enthalten.

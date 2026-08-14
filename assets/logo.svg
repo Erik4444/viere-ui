@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Viere">
   <!-- ERZEUGT aus tokens.json in @viere/ui — nicht von Hand editieren.
-       Form der Website uebernommen (Erik 2026-08-14); ersetzt die 2x2-Quadrate aus A2.
+       2×2-Punkte-Raster — drei in Tinte, eines im Akzent.
        Fassung: statisch hell (die Seite bestimmt den Modus) -->
   <style>
     .ink { fill: #1c1813; }
