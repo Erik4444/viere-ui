@@ -96,6 +96,47 @@ export function StatusLabel({
 }
 
 /**
+ * Nur der Punkt, ohne Beschriftung — für kompakte Listen, in denen der
+ * Zustand neben dem Namen steht und das Wort den Platz nicht wert ist.
+ * Braucht dann eine Textalternative, sonst ist der Zustand für Screenreader
+ * unsichtbar.
+ */
+export function StatusDot({
+  tone,
+  label,
+  pulse,
+  className,
+  style,
+}: {
+  tone: StatusTone;
+  /** Textalternative — ohne sie ist der Punkt reine Dekoration. */
+  label?: string;
+  pulse?: boolean;
+  className?: string;
+  style?: CSSProperties;
+}) {
+  const animated = pulse ?? LIVE_TONES.has(tone);
+  return (
+    <span
+      className={className}
+      role={label ? "img" : undefined}
+      aria-label={label}
+      aria-hidden={label ? undefined : true}
+      style={{
+        display: "inline-block",
+        width: "6px",
+        height: "6px",
+        borderRadius: "var(--badge-radius, 9999px)",
+        background: TONE_COLOR[tone],
+        flex: "none",
+        animation: animated ? "viere-pulse 1.6s ease-in-out infinite" : undefined,
+        ...style,
+      }}
+    />
+  );
+}
+
+/**
  * Die Keyframes einmal pro Dokument einhängen. Als Komponente statt im
  * Stylesheet, damit das Paket ohne CSS-Import auskommt — wer nur Farben
  * importiert, bekommt keine fremden Animationen.
