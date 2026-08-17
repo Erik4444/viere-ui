@@ -26,7 +26,7 @@ const PKG = resolve(HERE, "..");
 const CHECK = process.argv.includes("--check");
 
 const spec = JSON.parse(readFileSync(resolve(HERE, "tokens.json"), "utf8"));
-const { tokens, targets, brandTargets, brand, meta } = spec;
+const { tokens, scales, targets, brandTargets, brand, meta } = spec;
 const MODES = ["light", "dark"];
 
 /* ---------- Kontrast (WCAG 2.1) ---------- */
@@ -99,6 +99,22 @@ const banner = (what) => `/* ===================================================
  * ============================================================ */
 `;
 
+
+/*
+ * Nicht-Farb-Skalen: Radien und Dichte. Sie sind modusunabhängig und werden
+ * deshalb nur einmal ausgegeben — und nicht durch die Kontrastprüfung
+ * geschickt, die nur für Farben sinnvoll ist.
+ */
+const scaleDecls = (prefix = "") =>
+  Object.entries(scales)
+    .map(([group, entries]) => {
+      const lines = Object.entries(entries)
+        .filter(([k]) => k !== "_note")
+        .map(([k, v]) => `  --${prefix}${k}: ${v};`);
+      return `  /* ${entries._note} */\n${lines.join("\n")}`;
+    })
+    .join("\n\n");
+
 const decls = (mode, prefix, aliases) => {
   const lines = Object.entries(tokens).map(([n, d]) => `  --${prefix}${n}: ${d[mode]};`);
   if (aliases) {
@@ -123,6 +139,8 @@ const DARK_SELECTOR = ':root[data-theme="dark"], :root[data-color-scheme="dark"]
 const renderTailwind = () => `${banner("Tailwind v4 (@theme)")}
 @theme {
 ${decls("light", "color-")}
+
+${scaleDecls()}
 }
 
 @layer base {
@@ -141,6 +159,8 @@ ${decls("dark", "color-").replace(/^/gm, "  ")}
 const renderPlain = (aliases) => `${banner("statisches CSS")}
 :root {
 ${decls("light", "", aliases)}
+
+${scaleDecls()}
 }
 
 @media (prefers-color-scheme: dark) {
