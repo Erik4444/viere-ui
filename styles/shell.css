@@ -1,0 +1,431 @@
+/* App-Rahmen für Platform und AIR — gehört zu src/shell.tsx.
+ * Liegt in `@layer components`, damit Tailwind-Utilities im className gewinnen.
+ * Farben kommen aus den Token der App (`--color-*`), hell wie dunkel. */
+
+@layer components {
+  :root {
+    --vu-sidebar-width: 16rem;
+    --vu-page-max: 72rem;
+    --vu-page-pad: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    :root { --vu-page-pad: 2rem; }
+  }
+  @media (min-width: 1024px) {
+    :root { --vu-page-pad: 2.5rem; }
+  }
+
+  /* Rahmen: Seitenleiste plus Arbeitsfläche; gescrollt wird nur in <main>. */
+  .vu-shell {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 0;
+    /* Platform setzt die Höhe des sichtbaren Bereichs (Bildschirmtastatur). */
+    height: var(--visual-viewport-height, 100dvh);
+    overflow: hidden;
+    background: var(--color-background);
+  }
+  @media (min-width: 768px) {
+    .vu-shell {
+      display: grid;
+      grid-template-columns: var(--vu-sidebar-width) minmax(0, 1fr);
+      height: 100vh;
+    }
+  }
+  .vu-main {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+  }
+
+  .vu-sidebar {
+    display: none;
+  }
+  @media (min-width: 768px) {
+    .vu-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      min-height: 0;
+      height: 100%;
+      padding: 0.875rem 0.75rem;
+      border-right: 1px solid var(--color-border);
+      background: var(--sidebar-background, var(--color-background));
+    }
+  }
+
+  /* Mobil: schwebender Menüknopf und Schublade mit derselben Seitenleiste. */
+  .vu-menu-button {
+    position: fixed;
+    left: 0.75rem;
+    top: max(0.75rem, env(safe-area-inset-top));
+    z-index: 30;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--control-radius, 0.2rem);
+    background: var(--color-card);
+    color: var(--color-foreground);
+    cursor: pointer;
+  }
+  @media (min-width: 768px) {
+    .vu-menu-button { display: none; }
+  }
+  .vu-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+  }
+  @media (min-width: 768px) {
+    .vu-drawer { display: none; }
+  }
+  .vu-drawer-backdrop {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    background: rgb(0 0 0 / 0.4);
+    cursor: default;
+  }
+  .vu-drawer-panel {
+    position: absolute;
+    left: 0;
+    top: max(0.75rem, env(safe-area-inset-top));
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    width: 18rem;
+    max-width: 88vw;
+    padding: 0.75rem;
+    overflow-y: auto;
+    border-right: 1px solid var(--color-border);
+    background: var(--sidebar-background, var(--color-background));
+    box-shadow: var(--shadow-panel, 0 18px 48px rgb(0 0 0 / 0.18));
+  }
+  .vu-drawer-top {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 0.25rem;
+  }
+
+  .vu-icon-button {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 0;
+    border-radius: var(--control-radius, 0.2rem);
+    background: transparent;
+    color: var(--color-muted-foreground);
+    cursor: pointer;
+    transition: color 150ms, background-color 150ms;
+  }
+  .vu-icon-button:hover {
+    color: var(--color-foreground);
+    background: var(--color-accent, var(--color-muted));
+  }
+
+  .vu-menu-button:focus-visible,
+  .vu-icon-button:focus-visible,
+  .vu-brand:focus-visible,
+  .vu-nav-item:focus-visible,
+  .vu-account-link:focus-visible,
+  .vu-legal-link:focus-visible,
+  .vu-segment:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: -2px;
+  }
+
+  /* Marke */
+  .vu-brand {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.75rem;
+    margin-bottom: 0.5rem;
+    padding: 0.375rem 0.5rem;
+    border-radius: var(--control-radius, 0.2rem);
+    color: var(--color-foreground);
+    text-decoration: none;
+  }
+  .vu-brand-glyph {
+    display: inline-flex;
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  .vu-brand-glyph svg {
+    width: 100%;
+    height: 100%;
+  }
+  .vu-brand-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.2;
+  }
+  .vu-brand-name {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+  .vu-brand-product {
+    font-size: 0.75rem;
+    color: var(--color-muted-foreground);
+  }
+
+  /* Abschnitte und Menüpunkte */
+  .vu-sidebar-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-height: 1.75rem;
+    padding: 0.25rem 0.75rem 0.375rem;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    text-transform: none;
+    color: var(--color-muted-foreground);
+  }
+  .vu-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.25rem;
+    padding: 0.375rem 0.75rem;
+    border-left: 2px solid transparent;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--color-muted-foreground);
+    text-decoration: none;
+    transition: color 150ms;
+  }
+  .vu-nav-item:hover {
+    color: var(--color-foreground);
+  }
+  /* Aktiv: Akzentlinie als Markierung, der Text trägt Gewicht statt Farbe. */
+  .vu-nav-item-active {
+    border-left-color: var(--color-primary);
+    color: var(--color-foreground);
+    font-weight: 600;
+  }
+  .vu-nav-icon {
+    display: inline-flex;
+    flex: none;
+  }
+  .vu-nav-icon svg {
+    width: 1rem;
+    height: 1rem;
+  }
+  .vu-nav-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  @media (max-width: 767px) {
+    .vu-nav-item { min-height: 2.5rem; }
+  }
+
+  .vu-sidebar-footer {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 0.125rem;
+    margin-top: auto;
+    padding-top: 0.625rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  /* Konto */
+  .vu-account {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-top: 0.25rem;
+  }
+  .vu-account-link {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 0.625rem;
+    min-width: 0;
+    min-height: 2.75rem;
+    padding: 0.375rem 0.5rem 0.375rem 0.75rem;
+    border-radius: var(--control-radius, 0.2rem);
+    color: var(--color-foreground);
+    text-decoration: none;
+    transition: background-color 150ms;
+  }
+  .vu-account-link:hover {
+    background: var(--color-accent, var(--color-muted));
+  }
+  .vu-account-initial {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 9999px;
+    background: var(--color-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-foreground);
+  }
+  .vu-account-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.25;
+  }
+  .vu-account-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.8125rem;
+  }
+  .vu-account-detail {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.6875rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .vu-legal {
+    margin: 0;
+    padding: 0.5rem 0.75rem 0.125rem;
+    font-size: 0.6875rem;
+    line-height: 1.6;
+    color: var(--color-muted-foreground);
+  }
+  .vu-legal-link {
+    border-radius: 0.125rem;
+    color: inherit;
+    text-decoration: none;
+    transition: color 150ms;
+  }
+  .vu-legal-link:hover {
+    color: var(--color-foreground);
+  }
+
+  /* Seitenkopf: volle Breite mit Linie und Bezugskreuz, Inhalt bündig mit .vu-page. */
+  .vu-page-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--workspace-background, var(--color-background));
+  }
+  .vu-page-header::after {
+    content: "";
+    position: absolute;
+    right: 2rem;
+    bottom: -7px;
+    width: 13px;
+    height: 13px;
+    background:
+      linear-gradient(var(--color-muted-foreground), var(--color-muted-foreground)) center / 1px 13px no-repeat,
+      linear-gradient(var(--color-muted-foreground), var(--color-muted-foreground)) center / 13px 1px no-repeat;
+    opacity: 0.65;
+    pointer-events: none;
+  }
+  .vu-page-header-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    max-width: var(--vu-page-max);
+    margin: 0 auto;
+    /* Links Platz für den schwebenden Menüknopf. */
+    padding: 1.25rem var(--vu-page-pad) 1.125rem 4rem;
+  }
+  @media (min-width: 640px) {
+    .vu-page-header-inner {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+  }
+  @media (min-width: 768px) {
+    .vu-page-header-inner {
+      padding: 2rem var(--vu-page-pad) 1.25rem;
+    }
+  }
+  .vu-page-heading {
+    min-width: 0;
+  }
+  .vu-page-title {
+    margin: 0;
+    font-size: 1.375rem;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    color: var(--color-foreground);
+  }
+  @media (min-width: 640px) {
+    .vu-page-title { font-size: 1.5rem; }
+  }
+  .vu-page-description {
+    max-width: 48rem;
+    margin: 0.25rem 0 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--color-muted-foreground);
+  }
+  .vu-page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+  }
+  @media (min-width: 640px) {
+    .vu-page-actions {
+      flex-wrap: nowrap;
+      width: auto;
+    }
+  }
+
+  .vu-page {
+    width: 100%;
+    max-width: var(--vu-page-max);
+    margin: 0 auto;
+    padding: 2rem var(--vu-page-pad) 4rem;
+  }
+
+  /* Hell/dunkel-Wahl */
+  .vu-segmented {
+    display: inline-flex;
+    padding: 0.125rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--control-radius, 0.2rem);
+  }
+  .vu-segment {
+    min-height: 2rem;
+    padding: 0.25rem 0.875rem;
+    border: 0;
+    border-radius: var(--control-radius, 0.2rem);
+    background: transparent;
+    font: inherit;
+    font-size: 0.8125rem;
+    color: var(--color-muted-foreground);
+    cursor: pointer;
+  }
+  .vu-segment:hover {
+    color: var(--color-foreground);
+  }
+  .vu-segment-active {
+    background: var(--color-muted);
+    color: var(--color-foreground);
+    font-weight: 600;
+  }
+}
