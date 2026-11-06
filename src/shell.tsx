@@ -2,6 +2,7 @@
 
 import {
   createContext,
+  createElement,
   Fragment,
   useContext,
   useEffect,
@@ -37,8 +38,12 @@ type LinkProps = {
   title?: string;
 };
 
-/** Link-Komponente der App (`next/link`). Ohne Provider wird ein `<a>` gerendert. */
-export type ShellLinkComponent = ComponentType<LinkProps>;
+/**
+ * Link-Komponente der App (`next/link`). Ohne Provider wird ein `<a>` gerendert.
+ * Als Funktionstyp statt `ComponentType`, weil React 18 dort `propTypes` vergleicht
+ * und `next/link` mit seinem breiteren `href` dann nicht passt.
+ */
+export type ShellLinkComponent = (props: LinkProps) => ReactNode;
 
 const LinkContext = createContext<ShellLinkComponent | null>(null);
 
@@ -48,7 +53,7 @@ export function ShellLinkProvider({ link, children }: { link: ShellLinkComponent
 
 function ShellLink(props: LinkProps) {
   const Link = useContext(LinkContext);
-  if (Link) return <Link {...props} />;
+  if (Link) return createElement(Link as ComponentType<LinkProps>, props);
   return <a {...props} />;
 }
 
