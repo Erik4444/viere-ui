@@ -43,6 +43,30 @@ Der Glyph erbt `currentColor` für die Tinte-Punkte und liest
 `--color-primary` für den Akzentpunkt. Er passt sich damit jedem Textkontext
 und beiden Modi an, ohne Varianten.
 
+**App-Rahmen** für Platform und AIR — Seitenleiste, mobiles Menü, Seitenkopf
+und Inhaltsbereich, in `globals.css` nach den Token:
+
+```css
+@import "@viere/ui/shell.css";
+```
+
+```tsx
+import Link from "next/link";
+import { ShellFrame, ShellLinkProvider, SidebarBrand, SidebarNavItem, SidebarFooter,
+  SidebarAccount, SidebarLegal, PageHeader } from "@viere/ui";
+
+<ShellLinkProvider link={Link}>
+  <ShellFrame navKey={pathname} sidebar={<>…</>}>{children}</ShellFrame>
+</ShellLinkProvider>
+
+<PageHeader title="Work" description="…" actions={…} />
+<div className="vu-page">…</div>
+```
+
+**Hell oder dunkel:** `APPEARANCE_BOOT_SCRIPT` gehört in den `<head>`. Die Apps
+starten immer hell; dunkel gilt nur nach `applyAppearance("dark")`, etwa über
+`<AppearanceControl />`.
+
 **Statische Oberflächen** ohne npm-Build bekommen ihre Dateien direkt vom
 Generator geschrieben; die Ziele stehen in `tokens/tokens.json`.
 
@@ -119,5 +143,5 @@ gewählt hat, bei dunklem Betriebssystem trotzdem die dunkle Palette.
 
 ## Stand
 
-`0.1.0` — Farbtoken und Marke. Geteilte UI-Primitive sind vorgesehen, aber
-noch nicht enthalten.
+`0.1.0` — Farbtoken, Marke, Zustandsanzeige, Flächen und der App-Rahmen für
+Platform und AIR.

@@ -14,11 +14,13 @@
     },
     "./tokens.css": "./tokens/tokens.css",
     "./assets/logo.svg": "./assets/logo.svg",
-    "./assets/favicon.svg": "./assets/favicon.svg"
+    "./assets/favicon.svg": "./assets/favicon.svg",
+    "./shell.css": "./styles/shell.css"
   },
   "files": [
     "dist",
     "src",
+    "styles",
     "tokens",
     "assets",
     "README.md"
