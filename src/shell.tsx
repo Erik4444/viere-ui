@@ -41,7 +41,9 @@ type LinkProps = {
 /**
  * Link-Komponente der App (`next/link`). Ohne Provider wird ein `<a>` gerendert.
  * Als Funktionstyp statt `ComponentType`, weil React 18 dort `propTypes` vergleicht
- * und `next/link` mit seinem breiteren `href` dann nicht passt.
+ * und `next/link` mit seinem breiteren `href` dann nicht passt. Kann zurück auf
+ * `ComponentType<LinkProps>`, sobald AIR-Web auf React 19 ist (Platform und
+ * Backoffice sind es schon).
  */
 export type ShellLinkComponent = (props: LinkProps) => ReactNode;
 
@@ -195,14 +197,11 @@ export function ShellFrame({
   );
 }
 
-/**
- * Marke oben in der Seitenleiste: Zeichen, „Viere Tech“ und der Produktname darunter.
- * `mark` ersetzt das Zeichen des Pakets, solange die Apps das neuere V-Zeichen führen.
- */
-export function SidebarBrand({ href, product, mark }: { href: string; product: string; mark?: ReactNode }) {
+/** Marke oben in der Seitenleiste: Zeichen, „Viere Tech“ und der Produktname darunter. */
+export function SidebarBrand({ href, product }: { href: string; product: string }) {
   return (
     <ShellLink href={href} className="vu-brand">
-      {mark ? <span className="vu-brand-glyph" aria-hidden="true">{mark}</span> : <ViereGlyph className="vu-brand-glyph" />}
+      <ViereGlyph className="vu-brand-glyph" />
       <span className="vu-brand-text">
         <span className="vu-brand-name">Viere Tech</span>
         <span className="vu-brand-product">{product}</span>

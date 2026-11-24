@@ -1,0 +1,10 @@
+/*
+ * Zeichensprache für Anmeldung und Leerzustände, passend zu <TechnicalDrawing />.
+ * Einbinden nach den Token:  @import "@viere/ui/drawing.css";
+ */
+@layer components {
+  .drawing-illustration { width: 140px; height: 100px; color: var(--color-foreground); }
+  .drawing-login { width: 180px; height: 120px; margin-bottom: 1.5rem; }
+  .drawing-login-frame { border-top: 1px solid var(--color-border); padding-top: 1.5rem; }
+  .drawing-empty { border-block: 1px solid var(--color-border); border-inline: 0; border-radius: 0; }
+}

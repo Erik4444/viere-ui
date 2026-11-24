@@ -1,11 +1,10 @@
 /* ============================================================
  * ERZEUGT aus tokens/tokens.json — nicht von Hand editieren.
- * Dieselbe Geometrie, die assets/logo.svg und assets/favicon.svg tragen.
+ * Dieselbe Geometrie, die assets/logo.svg trägt.
  * ============================================================ */
 
-export const BRAND_VIEWBOX = 64;
-export const BRAND_RADIUS = 6.4;
+export const BRAND_VIEWBOX = 32;
 
-export type BrandDot = { cx: number; cy: number; fill: "ink" | "accent" };
+export type BrandPath = { d: string; fill: "ink" | "accent" };
 
-export const BRAND_DOTS: readonly BrandDot[] = [{"cx":18,"cy":18,"fill":"ink"},{"cx":46,"cy":18,"fill":"accent"},{"cx":18,"cy":46,"fill":"ink"},{"cx":46,"cy":46,"fill":"ink"}] as const;
+export const BRAND_PATHS: readonly BrandPath[] = [{"d":"M2 3h8l6 18L22 3h8L19 30h-6Z","fill":"ink"},{"d":"M23 23h7v7h-7Z","fill":"accent"}] as const;

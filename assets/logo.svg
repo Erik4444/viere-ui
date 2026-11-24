@@ -1,13 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Viere">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Viere Tech">
   <!-- ERZEUGT aus tokens.json in @viere/ui — nicht von Hand editieren.
-       2×2-Punkte-Raster — drei in Tinte, eines im Akzent.
+       V-Zeichen in Graphit, das Quadrat unten rechts im Akzent.
        Fassung: statisch hell (die Seite bestimmt den Modus) -->
   <style>
-    .ink { fill: #1c1813; }
-    .accent { fill: #305d98; }
+    .ink { fill: #242822; }
+    .accent { fill: #c54223; }
   </style>
-  <circle class="d0 ink" cx="18" cy="18" r="6.4" />
-  <circle class="d1 accent" cx="46" cy="18" r="6.4" />
-  <circle class="d2 ink" cx="18" cy="46" r="6.4" />
-  <circle class="d3 ink" cx="46" cy="46" r="6.4" />
+  <path class="ink" d="M2 3h8l6 18L22 3h8L19 30h-6Z" />
+  <path class="accent" d="M23 23h7v7h-7Z" />
 </svg>
