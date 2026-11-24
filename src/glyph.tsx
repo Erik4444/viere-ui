@@ -1,25 +1,18 @@
-import type { CSSProperties } from "react";
-import { BRAND_VIEWBOX, BRAND_RADIUS, BRAND_DOTS } from "./brand.js";
+import type { SVGProps } from "react";
+import { BRAND_VIEWBOX, BRAND_PATHS } from "./brand.js";
 
 /**
- * Der Viere-Glyph: 2×2 Punkte, drei in Tinte-Schwarz, einer oben rechts im
- * Akzent. Eine Form für Website, Platform und AIR — die Geometrie stammt aus
- * tokens.json und ist mit assets/logo.svg und assets/favicon.svg identisch.
+ * Das Viere-Zeichen: ein V in Graphit, das Quadrat unten rechts im Akzent.
+ * Die Geometrie stammt aus tokens.json und ist mit assets/logo.svg identisch.
  *
- * Farben kommen aus dem Kontext, nicht aus der Komponente:
- *   · die Tinte-Punkte erben `currentColor` und passen sich damit jedem
- *     Textkontext und beiden Modi an,
- *   · der Akzentpunkt liest `--color-primary`.
- *
- * Damit trägt der Glyph in hellen wie dunklen Flächen, ohne Varianten.
+ * Farben kommen aus dem Kontext: das V erbt `currentColor`, das Quadrat liest
+ * `--color-primary`. Als Inline-Wert statt Tailwind-Klasse, weil Tailwind
+ * `node_modules` nicht durchsucht.
  */
 export function ViereGlyph({
-  className,
-  style,
   title,
-}: {
-  className?: string;
-  style?: CSSProperties;
+  ...props
+}: SVGProps<SVGSVGElement> & {
   /** Gesetzt = die Marke ist eigenständige Information (z. B. Logo-Link).
    *  Weggelassen = rein dekorativ, wird von Screenreadern übersprungen. */
   title?: string;
@@ -27,34 +20,25 @@ export function ViereGlyph({
   return (
     <svg
       viewBox={`0 0 ${BRAND_VIEWBOX} ${BRAND_VIEWBOX}`}
-      className={className}
-      style={style}
+      fill="none"
       role={title ? "img" : undefined}
       aria-label={title}
       aria-hidden={title ? undefined : true}
       focusable="false"
+      {...props}
     >
-      {BRAND_DOTS.map((dot, i) => (
-        <circle
-          key={i}
-          cx={dot.cx}
-          cy={dot.cy}
-          r={BRAND_RADIUS}
-          fill={dot.fill === "accent" ? "var(--color-primary)" : "currentColor"}
-        />
+      {BRAND_PATHS.map((path) => (
+        <path key={path.d} d={path.d} fill={path.fill === "accent" ? "var(--color-primary)" : "currentColor"} />
       ))}
     </svg>
   );
 }
 
-/**
- * Marke plus Wortbild. Der Glyph erbt die Textfarbe, steht also automatisch
- * richtig — auch in der Fußzeile oder auf dunklem Grund.
- */
+/** Zeichen plus Wortbild; das Zeichen erbt die Textfarbe. */
 export function ViereWordmark({
   className,
   glyphClassName,
-  label = "Viere",
+  label = "Viere Tech",
 }: {
   className?: string;
   glyphClassName?: string;
