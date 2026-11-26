@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 
 /**
- * Karten und Dichte — eine Gestalt für Platform und AIR (VIERE-DESIGN-002 A/D).
+ * Karten und Dichte — eine Gestalt für Platform und Relais (VIERE-DESIGN-002 A/D).
  *
  * **Karten sind flach.** Kein Rand, keine Füllung, kein Schatten; Struktur
  * entsteht durch Abstand und Typografie. Das ist die A2-Linie „Ruhe", die

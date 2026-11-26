@@ -1,11 +1,11 @@
 import type { CSSProperties, ReactNode } from "react";
 
 /**
- * Zustandsanzeige — eine Gestalt für Platform und AIR (VIERE-DESIGN-002 B).
+ * Zustandsanzeige — eine Gestalt für Platform und Relais (VIERE-DESIGN-002 B).
  *
  * Punkt plus Wort, mono, klein, in Versalien. Bewusst **keine** Pille: Zustände
  * sind Nebeninformation und sollen dichte Arbeitsflächen nicht zerhacken. Die
- * zuvor in AIR verwendete umrandete Pille entfällt.
+ * zuvor in Relais verwendete umrandete Pille entfällt.
  *
  * Der Ton beschreibt die Bedeutung, nicht die Farbe. Das Mapping von
  * Domänen-Status auf einen Ton bleibt Sache der jeweiligen App — hier steht

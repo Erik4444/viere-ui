@@ -1,7 +1,7 @@
 {
   "name": "@viere/ui",
   "version": "0.2.0",
-  "description": "Viere Design System — Farbtoken, Marke und geteilte UI-Primitive für Platform, AIR und das Backoffice.",
+  "description": "Viere Design System — Farbtoken, Marke und geteilte UI-Primitive für Platform, Relais und das Backoffice.",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
