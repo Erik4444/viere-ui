@@ -55,7 +55,7 @@ import { TechnicalDrawing } from "@viere/ui";
 <TechnicalDrawing className="drawing-login" />
 ```
 
-**App-Rahmen** für Platform und AIR — Seitenleiste, mobiles Menü, Seitenkopf
+**App-Rahmen** für Platform und Relais — Seitenleiste, mobiles Menü, Seitenkopf
 und Inhaltsbereich, in `globals.css` nach den Token:
 
 ```css
@@ -152,4 +152,4 @@ gewählt hat, bei dunklem Betriebssystem trotzdem die dunkle Palette.
 
 `0.2.0` — neue Marke (V-Zeichen) und Palette, Zeichnung für Anmeldung und
 Leerzustände; dazu Zustandsanzeige, Flächen und der App-Rahmen für Platform
-und AIR.
+und Relais.
