@@ -42,18 +42,26 @@ import { ViereGlyph, ViereWordmark } from "@viere/ui";
 Das V erbt `currentColor`, das Quadrat liest `--color-primary`. Das Zeichen
 passt sich damit jedem Textkontext und beiden Modi an, ohne Varianten.
 
-**Zeichnung** für Anmeldung und Leerzustände:
+**Zeichnungen** — die Produktgrafik für die öffentlichen Seiten, die technische Zeichnung für
+Leerzustände:
 
 ```css
 @import "@viere/ui/drawing.css";
 ```
 
 ```tsx
-import { TechnicalDrawing } from "@viere/ui";
+import { ProductDrawing, TechnicalDrawing } from "@viere/ui";
 
-<TechnicalDrawing />                           // .drawing-illustration
-<TechnicalDrawing className="drawing-login" />
+<ProductDrawing product="platform" />   // Torus wie im Kopf von platform.html
+<ProductDrawing product="relais" />     // Kugel mit Modellwahl wie in relais.html
+<TechnicalDrawing />                    // .drawing-illustration
 ```
+
+`ProductDrawing` übernimmt Geometrie, Striche und Drehtempo aus `website/Frontend/drawings.js`
+und dreht nur, solange die Grafik zu sehen ist und der Tab vorn liegt (`requestAnimationFrame`
+am DOM, kein React-Rendern je Bild). Darunter steht eine Pause-Schaltfläche; bei
+`prefers-reduced-motion: reduce` bleibt ein Standbild, und die Schaltfläche entfällt. Im
+`aside` von `SiteSplit` steht sie unter dem Lead und entfällt unter 700 px.
 
 **App-Rahmen** für Plattform und Relais — Seitenleiste, mobiles Menü, Seitenkopf
 und Inhaltsbereich, in `globals.css` nach den Token:
@@ -84,10 +92,10 @@ Felder und Buttons ebenso. In `globals.css` nach den Token:
 ```
 
 ```tsx
-import { SiteFrame, SiteSplit, SiteProductTitle, SiteLegal } from "@viere/ui";
+import { ProductDrawing, SiteFrame, SiteSplit, SiteProductTitle, SiteLegal } from "@viere/ui";
 
 <SiteFrame product="platform" links={<>…Impressum, Datenschutz…</>}>
-  <SiteSplit title={<SiteProductTitle product="platform" />} lead="…">
+  <SiteSplit title={<SiteProductTitle product="platform" />} lead="…" aside={<ProductDrawing product="platform" />}>
     <label className="vu-site-label" htmlFor="email">Email</label>
     <input className="vu-site-input" id="email" type="email" />
     <button className="vu-site-button">Email me a sign-in link</button>
@@ -174,7 +182,9 @@ gewählt hat, bei dunklem Betriebssystem trotzdem die dunkle Palette.
 
 ## Stand
 
-`0.3.1` — der Produktname heißt überall „Plattform“. `0.3.0`: öffentliche
+`0.4.0` — Produktgrafik der Website für die öffentlichen Seiten (`ProductDrawing`): Torus der
+Plattform, Kugel mit Modellwahl von Relais, drehend und anzuhalten; `SiteSplit` blendet `aside`
+unter 700 px aus, `.drawing-login` entfällt. `0.3.1`: der Produktname heißt überall „Plattform“. `0.3.0`: öffentliche
 Seiten der Apps im Stil der Website (`SiteFrame`, `site.css`). Davor `0.2.0`:
 neue Marke (V-Zeichen) und Palette, Zeichnung für Anmeldung und Leerzustände;
 dazu Zustandsanzeige, Flächen und der App-Rahmen für Plattform und Relais.
