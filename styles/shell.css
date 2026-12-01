@@ -1,4 +1,4 @@
-/* App-Rahmen für Platform und Relais — gehört zu src/shell.tsx.
+/* App-Rahmen für Plattform und Relais — gehört zu src/shell.tsx.
  * Liegt in `@layer components`, damit Tailwind-Utilities im className gewinnen.
  * Farben kommen aus den Token der App (`--color-*`), hell wie dunkel. */
 
@@ -21,7 +21,7 @@
     flex-direction: column;
     width: 100%;
     min-height: 0;
-    /* Platform setzt die Höhe des sichtbaren Bereichs (Bildschirmtastatur). */
+    /* Plattform setzt die Höhe des sichtbaren Bereichs (Bildschirmtastatur). */
     height: var(--visual-viewport-height, 100dvh);
     overflow: hidden;
     background: var(--color-background);

@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { ViereGlyph } from "./glyph.js";
 
 /**
- * Rahmen der öffentlichen Seiten von Platform und Relais — Anmeldung, Registrierung, Übergaben,
+ * Rahmen der öffentlichen Seiten von Plattform und Relais — Anmeldung, Registrierung, Übergaben,
  * Rechtstexte — im Stil von viere.tech, damit der Weg von der Website in die App ohne Bruch
  * bleibt. Kopf und Fuß wie auf der Website, der Kopf führt dorthin zurück.
  *
@@ -15,7 +15,7 @@ const WEBSITE = "https://viere.tech";
 
 export type SiteProduct = "platform" | "relais";
 
-const PRODUCT_NAME: Record<SiteProduct, string> = { platform: "Platform", relais: "Relais" };
+const PRODUCT_NAME: Record<SiteProduct, string> = { platform: "Plattform", relais: "Relais" };
 
 const NAV: Array<{ product?: SiteProduct; label: string; href: string }> = [
   { product: "platform", label: PRODUCT_NAME.platform, href: `${WEBSITE}/en/platform.html` },

@@ -3,7 +3,7 @@
  * @viere/ui — eine Quelle für Farbe und Marke.
  *
  * tokens.json ist die Wahrheit. Dieses Skript erzeugt daraus
- *   · tokens/tokens.css   die Palette des Pakets (Platform und Relais importieren sie)
+ *   · tokens/tokens.css   die Palette des Pakets (Plattform und Relais importieren sie)
  *   · assets/*.svg        Logo und Favicon
  *   · src/brand.ts        dieselbe Geometrie für die React-Komponente
  *
