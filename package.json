@@ -1,6 +1,6 @@
 {
   "name": "@viere/ui",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Viere Design System — Farbtoken, Marke und geteilte UI-Primitive für Platform, Relais und das Backoffice.",
   "type": "module",
   "main": "./dist/index.js",
@@ -16,7 +16,8 @@
     "./assets/logo.svg": "./assets/logo.svg",
     "./assets/favicon.svg": "./assets/favicon.svg",
     "./shell.css": "./styles/shell.css",
-    "./drawing.css": "./styles/drawing.css"
+    "./drawing.css": "./styles/drawing.css",
+    "./site.css": "./styles/site.css"
   },
   "files": [
     "dist",

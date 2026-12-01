@@ -75,6 +75,30 @@ import { ShellFrame, ShellLinkProvider, SidebarBrand, SidebarNavItem, SidebarFoo
 <div className="vu-page">…</div>
 ```
 
+**Öffentliche Seiten** von Platform und Relais — Anmeldung, Registrierung,
+Übergaben, Rechtstexte — im Stil der Website: Kopf und Fuß wie auf viere.tech,
+Felder und Buttons ebenso. In `globals.css` nach den Token:
+
+```css
+@import "@viere/ui/site.css";
+```
+
+```tsx
+import { SiteFrame, SiteSplit, SiteProductTitle, SiteLegal } from "@viere/ui";
+
+<SiteFrame product="platform" links={<>…Impressum, Datenschutz…</>}>
+  <SiteSplit title={<SiteProductTitle product="platform" />} lead="…">
+    <label className="vu-site-label" htmlFor="email">Email</label>
+    <input className="vu-site-input" id="email" type="email" />
+    <button className="vu-site-button">Email me a sign-in link</button>
+  </SiteSplit>
+</SiteFrame>
+
+<SiteFrame product="relais" lang="de">
+  <SiteLegal title="Impressum">…</SiteLegal>
+</SiteFrame>
+```
+
 **Hell oder dunkel:** `APPEARANCE_BOOT_SCRIPT` gehört in den `<head>`. Die Apps
 starten immer hell; dunkel gilt nur nach `applyAppearance("dark")`, etwa über
 `<AppearanceControl />`.
@@ -150,6 +174,7 @@ gewählt hat, bei dunklem Betriebssystem trotzdem die dunkle Palette.
 
 ## Stand
 
-`0.2.0` — neue Marke (V-Zeichen) und Palette, Zeichnung für Anmeldung und
-Leerzustände; dazu Zustandsanzeige, Flächen und der App-Rahmen für Platform
-und Relais.
+`0.3.0` — öffentliche Seiten der Apps im Stil der Website (`SiteFrame`,
+`site.css`). Davor `0.2.0`: neue Marke (V-Zeichen) und Palette, Zeichnung für
+Anmeldung und Leerzustände; dazu Zustandsanzeige, Flächen und der App-Rahmen
+für Platform und Relais.
