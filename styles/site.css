@@ -1,4 +1,4 @@
-/* Öffentliche Seiten von Platform und Relais im Stil von viere.tech — gehört zu src/site.tsx.
+/* Öffentliche Seiten von Plattform und Relais im Stil von viere.tech — gehört zu src/site.tsx.
  * Maße wie in website/Frontend/site.css, Farben aus den Token der App, hell wie dunkel.
  * Liegt in `@layer components`: gewinnt gegen Tailwinds Preflight, Utilities im className gewinnen. */
 

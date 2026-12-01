@@ -55,7 +55,7 @@ import { TechnicalDrawing } from "@viere/ui";
 <TechnicalDrawing className="drawing-login" />
 ```
 
-**App-Rahmen** für Platform und Relais — Seitenleiste, mobiles Menü, Seitenkopf
+**App-Rahmen** für Plattform und Relais — Seitenleiste, mobiles Menü, Seitenkopf
 und Inhaltsbereich, in `globals.css` nach den Token:
 
 ```css
@@ -75,7 +75,7 @@ import { ShellFrame, ShellLinkProvider, SidebarBrand, SidebarNavItem, SidebarFoo
 <div className="vu-page">…</div>
 ```
 
-**Öffentliche Seiten** von Platform und Relais — Anmeldung, Registrierung,
+**Öffentliche Seiten** von Plattform und Relais — Anmeldung, Registrierung,
 Übergaben, Rechtstexte — im Stil der Website: Kopf und Fuß wie auf viere.tech,
 Felder und Buttons ebenso. In `globals.css` nach den Token:
 
@@ -174,7 +174,7 @@ gewählt hat, bei dunklem Betriebssystem trotzdem die dunkle Palette.
 
 ## Stand
 
-`0.3.0` — öffentliche Seiten der Apps im Stil der Website (`SiteFrame`,
-`site.css`). Davor `0.2.0`: neue Marke (V-Zeichen) und Palette, Zeichnung für
-Anmeldung und Leerzustände; dazu Zustandsanzeige, Flächen und der App-Rahmen
-für Platform und Relais.
+`0.3.1` — der Produktname heißt überall „Plattform“. `0.3.0`: öffentliche
+Seiten der Apps im Stil der Website (`SiteFrame`, `site.css`). Davor `0.2.0`:
+neue Marke (V-Zeichen) und Palette, Zeichnung für Anmeldung und Leerzustände;
+dazu Zustandsanzeige, Flächen und der App-Rahmen für Plattform und Relais.

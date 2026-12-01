@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 
 /**
- * Zustandsanzeige — eine Gestalt für Platform und Relais (VIERE-DESIGN-002 B).
+ * Zustandsanzeige — eine Gestalt für Plattform und Relais (VIERE-DESIGN-002 B).
  *
  * Punkt plus Wort, mono, klein, in Versalien. Bewusst **keine** Pille: Zustände
  * sind Nebeninformation und sollen dichte Arbeitsflächen nicht zerhacken. Die

@@ -16,7 +16,7 @@ import {
 import { ViereGlyph } from "./glyph.js";
 
 /**
- * App-Rahmen für Platform und Relais: Seitenleiste, mobiles Menü, Seitenkopf und
+ * App-Rahmen für Plattform und Relais: Seitenleiste, mobiles Menü, Seitenkopf und
  * Inhaltsbereich (`.vu-page`). Beide Apps sollen gleich aussehen und sich gleich bedienen
  * lassen; was sich unterscheidet, ist nur der Inhalt der Seitenleiste.
  *
@@ -42,7 +42,7 @@ type LinkProps = {
  * Link-Komponente der App (`next/link`). Ohne Provider wird ein `<a>` gerendert.
  * Als Funktionstyp statt `ComponentType`, weil React 18 dort `propTypes` vergleicht
  * und `next/link` mit seinem breiteren `href` dann nicht passt. Kann zurück auf
- * `ComponentType<LinkProps>`, sobald Relais-Web auf React 19 ist (Platform und
+ * `ComponentType<LinkProps>`, sobald Relais-Web auf React 19 ist (Plattform und
  * Backoffice sind es schon).
  */
 export type ShellLinkComponent = (props: LinkProps) => ReactNode;

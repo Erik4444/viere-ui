@@ -1,5 +1,5 @@
 /**
- * Hell oder dunkel — eine Regel für Platform und Relais: Beide starten hell, auch
+ * Hell oder dunkel — eine Regel für Plattform und Relais: Beide starten hell, auch
  * wenn das Betriebssystem dunkel eingestellt ist. Dunkel gilt nur, wenn jemand
  * es ausdrücklich gewählt hat.
  *
