@@ -1,0 +1,184 @@
+/* Öffentliche Seiten von Platform und Relais im Stil von viere.tech — gehört zu src/site.tsx.
+ * Maße wie in website/Frontend/site.css, Farben aus den Token der App, hell wie dunkel.
+ * Liegt in `@layer components`: gewinnt gegen Tailwinds Preflight, Utilities im className gewinnen. */
+
+@layer components {
+  .vu-site {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .vu-site a { color: inherit; text-underline-offset: .22em; }
+  .vu-site :is(a, button, input, select, textarea, summary):focus-visible {
+    outline: 3px solid var(--color-ring);
+    outline-offset: 5px;
+  }
+  .vu-site :is(h1, h2, h3) { margin: 0; font-weight: 500; line-height: 1.04; letter-spacing: -.055em; }
+  .vu-site-wrap { width: min(1320px, calc(100% - 104px)); margin-inline: auto; }
+  .vu-site-skip {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 10;
+    padding: 10px 20px;
+    background: var(--color-foreground);
+    color: var(--color-background);
+    clip-path: inset(50%);
+  }
+  .vu-site-skip:focus { clip-path: none; }
+
+  /* Kopf und Fuß */
+  .vu-site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 32px;
+    min-height: 112px;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .vu-site-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    white-space: nowrap;
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -.045em;
+  }
+  .vu-site-brand svg { flex: none; width: 36px; height: 36px; margin-left: -4px; }
+  .vu-site-nav { display: flex; align-items: center; gap: 34px; font-size: 14px; }
+  .vu-site-nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+  .vu-site-nav a:hover, .vu-site-nav a[aria-current] { color: var(--color-primary); }
+  .vu-site-main { flex: 1; }
+  .vu-site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 28px;
+    padding-block: 32px;
+    border-top: 1px solid var(--color-border);
+  }
+  .vu-site-footer .vu-site-brand { font-size: 18px; }
+  .vu-site-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    margin-left: auto;
+    font-size: 14px;
+  }
+  .vu-site-footer-links a { text-decoration: none; }
+  .vu-site-footer-links a:hover { color: var(--color-primary); }
+
+  /* Titel und Text */
+  .vu-site-title { font-size: clamp(55px, 6.5vw, 94px); }
+  .vu-site-subtitle { font-size: clamp(24px, 2.4vw, 32px); }
+  .vu-site-accent { color: var(--color-primary); }
+  .vu-site-lead {
+    max-width: 480px;
+    margin-top: 28px;
+    font-size: 18px;
+    line-height: 1.65;
+    color: var(--color-muted-foreground);
+  }
+  .vu-site-note { font-size: 14px; color: var(--color-muted-foreground); }
+  .vu-site-link { text-decoration: underline; text-decoration-thickness: 1px; }
+  .vu-site-link:hover { color: var(--color-primary); }
+  .vu-site-alert { padding: 12px; border: 1px solid currentColor; color: var(--color-destructive); font-size: 14px; }
+
+  /* Titel links, Inhalt rechts — wie die Kontaktseite */
+  .vu-site-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    padding-block: 80px 100px;
+  }
+  .vu-site-panel { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+
+  /* Formular und Buttons wie auf der Website: Konturfelder, eckige Graphit-Buttons */
+  .vu-site-label { display: block; margin-bottom: 6px; font-size: 14px; }
+  .vu-site-input {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--color-input);
+    border-radius: 0;
+    background: transparent;
+    color: var(--color-foreground);
+    font: inherit;
+  }
+  .vu-site-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--color-muted-foreground);
+  }
+  .vu-site-check input { flex: none; width: 16px; height: 16px; margin-top: 4px; accent-color: var(--color-primary); }
+  .vu-site-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 54px;
+    padding: 16px 21px;
+    border: 1px solid var(--color-foreground);
+    border-radius: 0;
+    background: var(--color-foreground);
+    color: var(--color-background);
+    font: inherit;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color .2s, border-color .2s, color .2s;
+  }
+  .vu-site-button:hover:not(:disabled) {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: var(--color-primary-foreground);
+  }
+  .vu-site-button:disabled { opacity: .6; cursor: not-allowed; }
+  .vu-site-button-quiet { background: transparent; color: var(--color-foreground); }
+  .vu-site-button-quiet:hover:not(:disabled) { background: transparent; color: var(--color-primary); }
+  .vu-site-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+
+  /* Rechtstexte wie .legal auf der Website */
+  .vu-site-legal { max-width: 850px; padding-block: 70px 100px; overflow-wrap: anywhere; }
+  .vu-site-legal h1 { margin-bottom: 40px; font-size: clamp(40px, 6vw, 70px); }
+  .vu-site-legal h2 { margin-block: 38px 18px; font-size: 27px; letter-spacing: -.025em; }
+  .vu-site-legal h3 { margin-block: 25px 15px; font-size: 22px; }
+  .vu-site-legal p { margin-block: 18px; }
+  .vu-site-legal :is(ul, ol) { margin-block: 18px; padding-left: 1.25em; }
+  .vu-site-legal ul { list-style: disc; }
+  .vu-site-legal ol { list-style: decimal; }
+  .vu-site-legal li { margin-block: 8px; }
+  .vu-site-legal a { text-decoration: underline; text-decoration-thickness: 1px; }
+  .vu-site-legal code { font-family: var(--font-mono); font-size: .9em; }
+
+  @media (max-width: 1000px) {
+    .vu-site-wrap { width: calc(100% - 64px); }
+    .vu-site-nav { gap: 22px; }
+    .vu-site-split { gap: 50px; }
+  }
+  @media (max-width: 700px) {
+    .vu-site-wrap { width: calc(100% - 40px); }
+    .vu-site-header { min-height: 0; padding-block: 18px; }
+    .vu-site-brand { font-size: 21px; }
+    .vu-site-nav { width: 100%; justify-content: space-between; gap: 12px; }
+    .vu-site-split { grid-template-columns: 1fr; gap: 45px; padding-block: 48px 60px; }
+    .vu-site-title { font-size: clamp(44px, 10.5vw, 68px); }
+    .vu-site-lead { font-size: 17px; }
+    .vu-site-footer { gap: 20px; }
+    .vu-site-footer-links { width: 100%; margin-left: 0; }
+    .vu-site-footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
+    .vu-site-legal { padding-block: 48px 60px; }
+  }
+}
