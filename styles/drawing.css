@@ -1,10 +1,31 @@
 /*
- * Zeichensprache für Anmeldung und Leerzustände, passend zu <TechnicalDrawing />.
+ * Zeichnungen: <ProductDrawing /> für die öffentlichen Seiten, <TechnicalDrawing /> für Leerzustände.
  * Einbinden nach den Token:  @import "@viere/ui/drawing.css";
  */
 @layer components {
   .drawing-illustration { width: 140px; height: 100px; color: var(--color-foreground); }
-  .drawing-login { width: 180px; height: 120px; margin-bottom: 1.5rem; }
-  .drawing-login-frame { border-top: 1px solid var(--color-border); padding-top: 1.5rem; }
   .drawing-empty { border-block: 1px solid var(--color-border); border-inline: 0; border-radius: 0; }
+
+  /* Produktgrafik; die Pause-Schaltfläche steht wie auf der Website rechts darunter. */
+  .vu-product-drawing { display: flex; flex-direction: column; color: var(--color-foreground); }
+  .vu-product-drawing > svg { display: block; width: 100%; height: auto; }
+  .vu-product-drawing-control {
+    display: grid;
+    place-items: center;
+    align-self: flex-end;
+    width: 44px;
+    height: 44px;
+    margin-top: 8px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-muted-foreground);
+    cursor: pointer;
+  }
+  .vu-product-drawing-control:hover { color: var(--color-primary); }
+  .vu-product-drawing-control:focus-visible { outline: 3px solid var(--color-ring); outline-offset: 5px; }
+  /* Ohne Bewegung gibt es nichts anzuhalten. */
+  @media (prefers-reduced-motion: reduce) {
+    .vu-product-drawing-control { display: none; }
+  }
 }

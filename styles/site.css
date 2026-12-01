@@ -102,6 +102,7 @@
     padding-block: 80px 100px;
   }
   .vu-site-panel { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+  .vu-site-aside { margin-top: 56px; }
 
   /* Formular und Buttons wie auf der Website: Konturfelder, eckige Graphit-Buttons */
   .vu-site-label { display: block; margin-bottom: 6px; font-size: 14px; }
@@ -174,6 +175,8 @@
     .vu-site-brand { font-size: 21px; }
     .vu-site-nav { width: 100%; justify-content: space-between; gap: 12px; }
     .vu-site-split { grid-template-columns: 1fr; gap: 45px; padding-block: 48px 60px; }
+    /* Untereinander stünde die Zeichnung vor dem Formular. */
+    .vu-site-aside { display: none; }
     .vu-site-title { font-size: clamp(44px, 10.5vw, 68px); }
     .vu-site-lead { font-size: 17px; }
     .vu-site-footer { gap: 20px; }

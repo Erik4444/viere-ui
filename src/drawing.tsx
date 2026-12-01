@@ -1,6 +1,6 @@
 /**
- * Statische technische Zeichnung für Anmeldung und Leerzustände: gedrehte
- * Konturen in Graphit, eine ausgewählte Kontur im Akzent. Gestaltet über
+ * Statische technische Zeichnung für Leerzustände: gedrehte Konturen in
+ * Graphit, eine ausgewählte Kontur im Akzent. Gestaltet über
  * `@viere/ui/drawing.css`; ohne `className` gilt `.drawing-illustration`.
  */
 export function TechnicalDrawing({ className }: { className?: string }) {

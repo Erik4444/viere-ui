@@ -95,7 +95,7 @@ export function SiteSplit({
 }: {
   title: ReactNode;
   lead?: ReactNode;
-  /** Unter dem Lead, etwa eine Zeichnung. */
+  /** Unter dem Lead, etwa die Produktgrafik; entfällt unter 700 px, damit der Inhalt oben steht. */
   aside?: ReactNode;
   children: ReactNode;
 }) {
@@ -104,7 +104,7 @@ export function SiteSplit({
       <div className="vu-site-intro">
         <h1 className="vu-site-title">{title}</h1>
         {lead ? <p className="vu-site-lead">{lead}</p> : null}
-        {aside}
+        {aside ? <div className="vu-site-aside">{aside}</div> : null}
       </div>
       <div className="vu-site-panel">{children}</div>
     </section>
