@@ -32,6 +32,7 @@
     "tokens:check": "node tokens/build.mjs --check",
     "build": "npm run tokens && tsc -p tsconfig.json",
     "prepare": "npm run build",
+    "check": "npm run typecheck && npm run tokens:check",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "clean": "rm -rf dist"
   },
