@@ -154,18 +154,13 @@ ${decls("dark", "color-").replace(/^/gm, "  ")}
 
 /* ---------- Ausgabe: Marke ---------- */
 
-const inkFor = (mode) => tokens.foreground[mode];
-const accentFor = (mode) => tokens.primary[mode];
-const paperFor = (mode) => tokens.background[mode];
 
 /**
  * Zwei SVG-Fassungen, weil ein SVG nur das System-Farbschema sieht, nie das
  * `data-theme` der einbettenden Seite:
  *
  *   svg-adaptive — fürs Favicon. Es sitzt in der Browser-Leiste, die dem
- *     System folgt; `prefers-color-scheme` ist dort also genau richtig. Das
- *     Favicon trägt das Zeichen auf einer Papierkachel, damit es auf jeder
- *     Leistenfarbe steht.
+ *     System folgt; `prefers-color-scheme` ist dort also genau richtig.
  *   svg-static — für Logos, die per <img> in einer Seite hängen. Die Seite
  *     bestimmt den Modus, nicht das System. Ein adaptives SVG würde auf einer
  *     hell gepinnten Seite bei dunklem OS unsichtbar.
@@ -174,27 +169,18 @@ const paperFor = (mode) => tokens.background[mode];
  * Seitenfarbe — das tut die React-Komponente ViereGlyph.
  */
 function renderSvg({ adaptive }) {
-  const shape = adaptive ? brand.tile : brand.glyph;
-  const vb = shape.viewBox;
-  const tile = shape.radius != null
-    ? `  <rect class="paper" width="${vb}" height="${vb}" rx="${shape.radius}" />\n`
-    : "";
-  const paths = shape.paths.map((p) => `  <path class="${p.fill}" d="${p.d}" />`).join("\n");
-  const rules = (mode) =>
-    [tile && `.paper { fill: ${paperFor(mode)}; }`, `.ink { fill: ${inkFor(mode)}; }`, `.accent { fill: ${accentFor(mode)}; }`]
-      .filter(Boolean);
-  const light = rules("light").map((r) => `    ${r}`).join("\n");
-  const dark = adaptive
-    ? `\n    @media (prefers-color-scheme: dark) {\n${rules("dark").map((r) => `      ${r}`).join("\n")}\n    }`
-    : "";
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vb} ${vb}" role="img" aria-label="Viere Tech">
+  // In der Browser-Leiste rein schwarz oder weiß, als Logo in Graphit.
+  const rules = adaptive
+    ? "    path { fill: #000; }\n    @media (prefers-color-scheme: dark) { path { fill: #fff; } }"
+    : `    path { fill: ${tokens.foreground.light}; }`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${brand.viewBox} ${brand.viewBox}" role="img" aria-label="Viere Tech">
   <!-- ERZEUGT aus tokens.json in @viere/ui — nicht von Hand editieren.
        ${brand.note}
        Fassung: ${adaptive ? "adaptiv (folgt dem System-Farbschema)" : "statisch hell (die Seite bestimmt den Modus)"} -->
   <style>
-${light}${dark}
+${rules}
   </style>
-${tile}${paths}
+  <path d="${brand.path}" />
 </svg>
 `;
 }
@@ -205,11 +191,9 @@ function renderGeometryTs() {
  * Dieselbe Geometrie, die assets/logo.svg trägt.
  * ============================================================ */
 
-export const BRAND_VIEWBOX = ${brand.glyph.viewBox};
+export const BRAND_VIEWBOX = ${brand.viewBox};
 
-export type BrandPath = { d: string; fill: "ink" | "accent" };
-
-export const BRAND_PATHS: readonly BrandPath[] = ${JSON.stringify(brand.glyph.paths)} as const;
+export const BRAND_PATH = ${JSON.stringify(brand.path)};
 `;
 }
 

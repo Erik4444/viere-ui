@@ -1,18 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Viere Tech">
   <!-- ERZEUGT aus tokens.json in @viere/ui — nicht von Hand editieren.
-       V-Zeichen in Graphit, das Quadrat unten rechts im Akzent.
+       Ein V und drei schräge Streifen als E, alle Schrägen gleich geneigt. Dasselbe Zeichen für Logo und Browser-Symbol.
        Fassung: adaptiv (folgt dem System-Farbschema) -->
   <style>
-    .paper { fill: #f4f3ec; }
-    .ink { fill: #242822; }
-    .accent { fill: #c54223; }
-    @media (prefers-color-scheme: dark) {
-      .paper { fill: #1d211e; }
-      .ink { fill: #f4f3ec; }
-      .accent { fill: #f28e70; }
-    }
+    path { fill: #000; }
+    @media (prefers-color-scheme: dark) { path { fill: #fff; } }
   </style>
-  <rect class="paper" width="64" height="64" rx="12" />
-  <path class="ink" d="M8 10h13l11 32L43 10h13L37 56H27Z" />
-  <path class="accent" d="M46 44h10v12H46Z" />
+  <path d="M1.9 10h10L21 36.3 30.1 10h10L24.9 54h-7.8zM44.1 10h18l-3.45 10h-18zM38.2 27h18l-3.45 10h-18zM32.35 44h18L46.9 54h-18z" />
 </svg>

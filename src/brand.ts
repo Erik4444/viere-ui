@@ -3,8 +3,6 @@
  * Dieselbe Geometrie, die assets/logo.svg trägt.
  * ============================================================ */
 
-export const BRAND_VIEWBOX = 32;
+export const BRAND_VIEWBOX = 64;
 
-export type BrandPath = { d: string; fill: "ink" | "accent" };
-
-export const BRAND_PATHS: readonly BrandPath[] = [{"d":"M2 3h8l6 18L22 3h8L19 30h-6Z","fill":"ink"},{"d":"M23 23h7v7h-7Z","fill":"accent"}] as const;
+export const BRAND_PATH = "M1.9 10h10L21 36.3 30.1 10h10L24.9 54h-7.8zM44.1 10h18l-3.45 10h-18zM38.2 27h18l-3.45 10h-18zM32.35 44h18L46.9 54h-18z";

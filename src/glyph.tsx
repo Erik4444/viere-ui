@@ -1,13 +1,10 @@
 import type { SVGProps } from "react";
-import { BRAND_VIEWBOX, BRAND_PATHS } from "./brand.js";
+import { BRAND_PATH, BRAND_VIEWBOX } from "./brand.js";
 
 /**
- * Das Viere-Zeichen: ein V in Graphit, das Quadrat unten rechts im Akzent.
- * Die Geometrie stammt aus tokens.json und ist mit assets/logo.svg identisch.
- *
- * Farben kommen aus dem Kontext: das V erbt `currentColor`, das Quadrat liest
- * `--color-primary`. Als Inline-Wert statt Tailwind-Klasse, weil Tailwind
- * `node_modules` nicht durchsucht.
+ * Das Viere-Zeichen: ein V und drei schräge Streifen als E. Die Geometrie stammt aus tokens.json und ist mit
+ * assets/logo.svg identisch. Es erbt `currentColor` und passt damit in jeden Textkontext, hell wie
+ * dunkel.
  */
 export function ViereGlyph({
   title,
@@ -27,9 +24,7 @@ export function ViereGlyph({
       focusable="false"
       {...props}
     >
-      {BRAND_PATHS.map((path) => (
-        <path key={path.d} d={path.d} fill={path.fill === "accent" ? "var(--color-primary)" : "currentColor"} />
-      ))}
+      <path d={BRAND_PATH} fill="currentColor" />
     </svg>
   );
 }
