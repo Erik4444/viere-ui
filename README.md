@@ -50,18 +50,22 @@ Leerzustände:
 ```
 
 ```tsx
-import { ProductDrawing, TechnicalDrawing } from "@viere/ui";
+import { ProductDrawing, TechnicalDrawing, WorldDrawing } from "@viere/ui";
 
 <ProductDrawing product="platform" />   // Torus wie im Kopf von platform.html
 <ProductDrawing product="relais" />     // Linienbündel wie im Kopf von relais.html
+<WorldDrawing />                        // Weltkugel vom Seitenende, steht schon in SiteFrame
 <TechnicalDrawing />                    // .drawing-illustration
 ```
 
-`ProductDrawing` zeichnet dieselben Formen wie `torus` und `buendel` in
-`website/Frontend/formen.js`; wer sie dort ändert, zieht sie hier nach. Sie bewegt sich nur,
-solange sie zu sehen ist und der Tab vorn liegt. Darunter steht eine Pause-Schaltfläche, bei
-`prefers-reduced-motion: reduce` bleibt ein Standbild. Im `aside` von `SiteSplit` steht sie unter
-dem Lead und entfällt unter 700 px.
+`ProductDrawing` und `WorldDrawing` zeichnen dieselben Formen wie `torus`, `buendel` und
+`horizont` in `website/Frontend/formen.js`; wer sie dort ändert, zieht sie hier nach. Sie bewegen sich nur,
+solange sie zu sehen sind und der Tab vorn liegt, und haben eine Pause-Schaltfläche. Bei
+`prefers-reduced-motion: reduce` bleibt ein Standbild. Im `aside` von `SiteSplit` steht
+`ProductDrawing` unter dem Lead und entfällt unter 760 px.
+
+**Knöpfe am Handy:** Unter 760 px werden Links in einem Absatz mit `vu-site-ways` zu Knöpfen über die
+ganze Breite. Trennpunkte dazwischen tragen `vu-site-dot`, sie verschwinden dann.
 
 **App-Rahmen** für Plattform und Relais — Seitenleiste, mobiles Menü, Seitenkopf
 und Inhaltsbereich, in `globals.css` nach den Token:

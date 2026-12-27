@@ -1,7 +1,7 @@
 export { ViereGlyph, ViereWordmark } from "./glyph.js";
 export { BRAND_PATH, BRAND_VIEWBOX } from "./brand.js";
 export { TechnicalDrawing } from "./drawing.js";
-export { ProductDrawing } from "./product-drawing.js";
+export { ProductDrawing, WorldDrawing } from "./product-drawing.js";
 
 export { SiteFrame, SiteSplit, SiteProductTitle, SiteLegal } from "./site.js";
 export type { SiteProduct } from "./site.js";

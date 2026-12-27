@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import type { SiteProduct } from "./site.js";
 
 /**
- * Die bewegte Form aus dem Kopf der Produktseiten von viere.tech: der Torus der Plattform und das
- * Linienbündel von Relais. Rechnung, Striche und Tempo wie `torus` und `buendel` in
- * website/Frontend/formen.js, nur ohne Reaktion auf Maus und Scrollen. Beide laufen nach der Uhr,
+ * Die bewegten Formen von viere.tech: der Torus der Plattform und das Linienbündel von Relais aus dem
+ * Kopf ihrer Produktseiten, dazu die Weltkugel vom Ende jeder Seite. Rechnung, Striche und Tempo wie
+ * `torus`, `buendel` und `horizont` in website/Frontend/formen.js, nur ohne Reaktion auf Maus und Scrollen. Sie laufen nach der Uhr,
  * deshalb steht die Form nach dem Wechsel von der Website so da wie zuvor.
  *
  * Gezeichnet wird nur, solange die Form zu sehen ist und der Tab vorn liegt. Bei
@@ -16,19 +16,24 @@ import type { SiteProduct } from "./site.js";
 
 const { cos, sin, min, max } = Math;
 const TAU = 2 * Math.PI;
-/** Standbild bei reduzierter Bewegung: ein Zeitpunkt, zu dem beide Formen gut stehen. */
+/** Standbild bei reduzierter Bewegung: ein Zeitpunkt, zu dem alle Formen gut stehen. */
 const STILL_MS = 5200;
 /** Die Linien werden nach Tiefe auf so viele Striche verteilt: hinten blass, vorn kräftig. */
 const DEPTHS = 7;
 
 type Point = readonly [number, number, number];
+type Shape = SiteProduct | "world";
 type Figure = {
   lines: Point[][];
   accent: Point[];
-  /** Punkt im Raum auf die Fläche; der dritte Wert ist die Tiefe von -1 (vorn) bis 1 (hinten). */
-  place: (point: Point) => Point;
+  /** Punkt im Raum auf die Fläche; der dritte Wert ist die Tiefe von -1 (vorn) bis 1 (hinten). `null`: verdeckt. */
+  place: (point: Point) => Point | null;
   back: number;
   front: number;
+  /** Höhe, in der die betonte Linie ausläuft; bei der Weltkugel steht dort die Fußzeile. */
+  fade?: { from: number; to: number };
+  /** Der Rand der Weltkugel. */
+  rim?: { x: number; y: number; radius: number };
 };
 
 const mix = (a: number, b: number, t: number): number => a + (b - a) * t;
@@ -89,9 +94,34 @@ function bundle(width: number, height: number, time: number): Figure {
   };
 }
 
-const FIGURES: Record<SiteProduct, typeof torus> = { platform: torus, relais: bundle };
+/** `footer`: so hoch steht die Fußzeile im Bild. */
+function world(width: number, height: number, time: number, footer: number): Figure {
+  const radius = max(width * 0.74, height * 1.25);
+  const top = height * 0.17;
+  const turn = time * 0.00004 + 0.06;
+  const at = (u: number, v: number): Point => [cos(v) * cos(u), sin(v), cos(v) * sin(u)];
+  const end = height - footer;
+  return {
+    lines: [
+      ...round(72, (i) => open(80, (v) => at(i * TAU + turn, mix(-0.4, Math.PI / 2, v)))),
+      ...open(26, (i) => open(260, (u) => at(u * TAU, mix(-0.3, 1.52, i)))),
+    ],
+    accent: open(120, (v) => at(Math.PI / 2 + 0.12 + 0.42 * sin(time * 0.00011 + 0.8), mix(-0.2, 1.5, v))),
+    place: (point) => {
+      const [x, y, z] = rotate(point, 0.5, 0, -0.1);
+      const down = top + radius - radius * y;
+      return z < -0.02 || down > height + 60 ? null : [width / 2 + radius * x, down, 1 - 2 * z];
+    },
+    back: 0.1,
+    front: 0.5,
+    fade: { from: end - height * 0.3, to: end },
+    rim: { x: width / 2, y: top + radius, radius },
+  };
+}
 
-function draw(canvas: HTMLCanvasElement, product: SiteProduct, time: number): void {
+const FIGURES: Record<Shape, typeof world> = { platform: torus, relais: bundle, world };
+
+function draw(canvas: HTMLCanvasElement, shape: Shape, time: number): void {
   const context = canvas.getContext("2d");
   const { clientWidth: width, clientHeight: height } = canvas;
   if (!context || !width || !height) return;
@@ -103,7 +133,8 @@ function draw(canvas: HTMLCanvasElement, product: SiteProduct, time: number): vo
   }
   // Jedes Mal gelesen, damit ein Wechsel zwischen hell und dunkel sofort ankommt.
   const style = getComputedStyle(canvas);
-  const { lines, accent, place, back, front } = FIGURES[product](width, height, time);
+  const footer = parseFloat(style.getPropertyValue("--vu-footer")) || 0;
+  const { lines, accent, place, back, front, fade, rim } = FIGURES[shape](width, height, time, footer);
 
   const paths = Array.from({ length: DEPTHS }, () => new Path2D());
   for (const line of lines) {
@@ -111,12 +142,12 @@ function draw(canvas: HTMLCanvasElement, product: SiteProduct, time: number): vo
     let last = -1;
     for (const point of line) {
       const here = place(point);
-      if (before) {
+      if (before && here) {
         const depth = min(DEPTHS - 1, max(0, Math.floor(((1 - (before[2] + here[2]) / 2) / 2) * DEPTHS)));
         if (depth !== last) paths[depth]?.moveTo(before[0], before[1]);
         paths[depth]?.lineTo(here[0], here[1]);
         last = depth;
-      }
+      } else last = -1;
       before = here;
     }
   }
@@ -130,13 +161,26 @@ function draw(canvas: HTMLCanvasElement, product: SiteProduct, time: number): vo
     context.globalAlpha = mix(back, front, (i / (DEPTHS - 1)) ** 1.4);
     context.stroke(path);
   });
+  if (rim) {
+    context.globalAlpha = 0.7;
+    context.lineWidth = 1.1;
+    context.beginPath();
+    context.arc(rim.x, rim.y, rim.radius, Math.PI, TAU);
+    context.stroke();
+  }
   context.globalAlpha = 1;
-  context.strokeStyle = style.getPropertyValue("--color-primary").trim() || style.color;
+  const color = style.getPropertyValue("--color-primary").trim() || style.color;
+  if (fade) {
+    const gradient = context.createLinearGradient(0, fade.from, 0, fade.to);
+    gradient.addColorStop(0, color);
+    gradient.addColorStop(1, "transparent");
+    context.strokeStyle = gradient;
+  } else context.strokeStyle = color;
   context.lineWidth = 2.6;
   context.beginPath();
   for (const point of accent) {
-    const [x, y] = place(point);
-    context.lineTo(x, y);
+    const here = place(point);
+    if (here) context.lineTo(here[0], here[1]);
   }
   context.stroke();
 }
@@ -158,6 +202,15 @@ const PlayIcon = () => (
  * (`<SiteSplit aside={<ProductDrawing product="platform" />}>`).
  */
 export function ProductDrawing({ product, className }: { product: SiteProduct; className?: string }) {
+  return <Drawing shape={product} className={className ? `vu-product-drawing ${className}` : "vu-product-drawing"} />;
+}
+
+/** Die Weltkugel am Seitenende; `SiteFrame` setzt sie hinter die Fußzeile. */
+export function WorldDrawing() {
+  return <Drawing shape="world" className="vu-site-world" />;
+}
+
+function Drawing({ shape, className }: { shape: Shape; className: string }) {
   const surface = useRef<HTMLCanvasElement>(null);
   /** Angehaltener Zeitpunkt; null, solange die Form der Uhr folgt. */
   const held = useRef<number | null>(null);
@@ -174,7 +227,7 @@ export function ProductDrawing({ product, className }: { product: SiteProduct; c
       const now = Date.now() % 1e7;
       if (paused) held.current ??= now;
       else held.current = null;
-      draw(canvas, product, reduced.matches ? STILL_MS : (held.current ?? now));
+      draw(canvas, shape, reduced.matches ? STILL_MS : (held.current ?? now));
     };
     const tick = () => {
       frame = requestAnimationFrame(tick);
@@ -213,11 +266,11 @@ export function ProductDrawing({ product, className }: { product: SiteProduct; c
       document.removeEventListener("visibilitychange", update);
       cancelAnimationFrame(frame);
     };
-  }, [product, paused]);
+  }, [shape, paused]);
 
   const label = paused ? "Resume motion" : "Pause motion";
   return (
-    <div className={className ? `vu-product-drawing ${className}` : "vu-product-drawing"}>
+    <div className={className}>
       <canvas ref={surface} aria-hidden="true" />
       <button
         type="button"

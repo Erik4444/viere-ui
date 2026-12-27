@@ -58,13 +58,42 @@
   .vu-site-nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
   .vu-site-nav a:hover, .vu-site-nav a[aria-current] { color: var(--color-primary); }
   .vu-site-main { flex: 1; }
+
+  /* Seitenende: dunkle Fläche mit der Weltkugel, die Fußzeile steht im Bild. */
+  .vu-site-end {
+    --vu-footer: 94px; /* so hoch ist die Fußzeile */
+    --color-background: var(--color-deep);
+    --color-foreground: var(--color-deep-foreground);
+    --color-muted-foreground: var(--color-deep-muted);
+    --color-primary: var(--color-deep-accent);
+    --color-ring: var(--color-deep-accent);
+    position: relative;
+    overflow: clip;
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+  .vu-site-world { color: var(--color-deep-line); }
+  .vu-site-world > canvas {
+    display: block;
+    width: 100%;
+    height: calc(clamp(220px, 26vw, 430px) + var(--vu-footer));
+    margin-top: clamp(36px, 4vw, 64px);
+    mask-image: linear-gradient(#000 calc(100% - var(--vu-footer) - 150px), rgb(0 0 0 / .34) calc(100% - .7 * var(--vu-footer)), rgb(0 0 0 / .22));
+  }
+  .vu-site-world > .vu-product-drawing-control {
+    position: absolute;
+    right: max(41px, calc((100vw - 1320px) / 2 - 11px));
+    bottom: calc(var(--vu-footer) + 4px);
+    margin: 0;
+  }
   .vu-site-footer {
+    position: absolute;
+    inset: auto 0 0;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 28px;
     padding-block: 32px;
-    border-top: 1px solid var(--color-border);
   }
   .vu-site-footer .vu-site-brand { font-size: 18px; }
   .vu-site-footer-links {
@@ -79,17 +108,17 @@
   .vu-site-footer-links a:hover { color: var(--color-primary); }
 
   /* Titel und Text */
-  .vu-site-title { font-size: clamp(55px, 6.5vw, 94px); }
+  .vu-site-title { font-size: clamp(54px, 8.8vw, 126px); letter-spacing: -.06em; }
   .vu-site-subtitle { font-size: clamp(24px, 2.4vw, 32px); }
   .vu-site-accent { color: var(--color-primary); }
   .vu-site-lead {
-    max-width: 480px;
-    margin-top: 28px;
-    font-size: 18px;
-    line-height: 1.65;
+    max-width: 27em;
+    margin-top: 38px;
+    font-size: clamp(18px, 1.4vw, 21px);
+    line-height: 1.55;
     color: var(--color-muted-foreground);
   }
-  .vu-site-note { font-size: 14px; color: var(--color-muted-foreground); }
+  .vu-site-note { font-size: 15px; color: var(--color-muted-foreground); }
   .vu-site-link { text-decoration: underline; text-decoration-thickness: 1px; }
   .vu-site-link:hover { color: var(--color-primary); }
   .vu-site-alert { padding: 12px; border: 1px solid currentColor; color: var(--color-destructive); font-size: 14px; }
@@ -97,25 +126,28 @@
   /* Titel links, Inhalt rechts — wie die Kontaktseite */
   .vu-site-split {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 100px;
-    padding-block: 80px 100px;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 60px clamp(48px, 8vw, 130px);
+    padding-block: 90px clamp(60px, 7vw, 100px);
   }
   .vu-site-panel { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
   .vu-site-aside { margin-top: 56px; }
 
   /* Formular und Buttons wie auf der Website: Konturfelder, eckige Graphit-Buttons */
-  .vu-site-label { display: block; margin-bottom: 6px; font-size: 14px; }
+  .vu-site-label { display: block; margin-bottom: 8px; font-size: 16px; }
   .vu-site-input {
     display: block;
     width: 100%;
-    padding: 12px;
-    border: 1px solid var(--color-input);
+    min-height: 56px;
+    padding: 14px 16px;
+    border: 1px solid color-mix(in srgb, var(--color-foreground) 58%, var(--color-background));
     border-radius: 0;
     background: transparent;
     color: var(--color-foreground);
     font: inherit;
+    font-size: 17px;
   }
+  .vu-site .vu-site-input:focus-visible { border-color: var(--color-primary); outline: 2px solid var(--color-primary); outline-offset: 0; }
   .vu-site-check {
     display: flex;
     align-items: flex-start;
@@ -152,10 +184,11 @@
   .vu-site-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
 
   /* Rechtstexte wie .legal auf der Website */
-  .vu-site-legal { max-width: 850px; padding-block: 70px 100px; overflow-wrap: anywhere; }
-  .vu-site-legal h1 { margin-bottom: 40px; font-size: clamp(40px, 6vw, 70px); }
-  .vu-site-legal h2 { margin-block: 38px 18px; font-size: 27px; letter-spacing: -.025em; }
-  .vu-site-legal h3 { margin-block: 25px 15px; font-size: 22px; }
+  .vu-site-legal { padding-block: 90px clamp(70px, 8vw, 120px); overflow-wrap: anywhere; font-size: 18px; }
+  .vu-site-legal > * { max-width: 42em; }
+  .vu-site-legal h1 { max-width: none; margin-bottom: clamp(40px, 5vw, 76px); color: var(--color-primary); font-size: clamp(28px, 9vw, 96px); letter-spacing: -.06em; hyphens: manual; }
+  .vu-site-legal h2 { margin-block: clamp(54px, 5vw, 76px) 20px; font-size: clamp(25px, 2.4vw, 36px); letter-spacing: -.045em; }
+  .vu-site-legal h3 { margin-block: 36px 14px; font-size: clamp(20px, 1.7vw, 25px); letter-spacing: -.035em; }
   .vu-site-legal p { margin-block: 18px; }
   .vu-site-legal :is(ul, ol) { margin-block: 18px; padding-left: 1.25em; }
   .vu-site-legal ul { list-style: disc; }
@@ -166,22 +199,48 @@
 
   @media (max-width: 1000px) {
     .vu-site-wrap { width: calc(100% - 64px); }
-    .vu-site-nav { gap: 22px; }
-    .vu-site-split { gap: 50px; }
+    .vu-site-nav { gap: 20px; }
+    .vu-site-world > .vu-product-drawing-control { right: 21px; }
+  }
+  @media (max-width: 760px) {
+    /* Untereinander stünde die Zeichnung vor dem Formular. */
+    .vu-site-split { grid-template-columns: minmax(0, 1fr); gap: 45px; padding-block: 54px 60px; }
+    .vu-site-aside { display: none; }
+    .vu-site-lead { margin-top: 26px; }
+    .vu-site-legal { padding-block: 54px 60px; }
+    /* Am Handy ist alles zum Tippen ein Knopf über die ganze Breite, wie auf der Website. */
+    .vu-site-actions { flex-direction: column; align-items: stretch; gap: 12px; }
+    .vu-site-button, .vu-site .vu-site-ways .vu-site-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 56px;
+      padding: 14px 20px;
+      border: 1px solid var(--color-foreground);
+      font-size: 16px;
+      text-align: center;
+      text-decoration: none;
+    }
+    .vu-site .vu-site-ways .vu-site-link { margin-top: 12px; color: var(--color-foreground); }
+    .vu-site-ways .vu-site-dot { display: none; }
   }
   @media (max-width: 700px) {
     .vu-site-wrap { width: calc(100% - 40px); }
-    .vu-site-header { min-height: 0; padding-block: 18px; }
-    .vu-site-brand { font-size: 21px; }
-    .vu-site-nav { width: 100%; justify-content: space-between; gap: 12px; }
-    .vu-site-split { grid-template-columns: 1fr; gap: 45px; padding-block: 48px 60px; }
-    /* Untereinander stünde die Zeichnung vor dem Formular. */
-    .vu-site-aside { display: none; }
-    .vu-site-title { font-size: clamp(44px, 10.5vw, 68px); }
-    .vu-site-lead { font-size: 17px; }
+    .vu-site-header { min-height: 0; gap: 6px 18px; padding-block: 18px 20px; }
+    .vu-site-brand { min-height: 44px; font-size: 21px; }
+    .vu-site-nav { gap: 0; width: 100%; }
+    .vu-site-nav a { flex: 1 1 auto; justify-content: center; min-height: 48px; padding-inline: 6px; border: 1px solid var(--color-foreground); }
+    .vu-site-nav a + a { margin-left: -1px; }
+    .vu-site-nav a[aria-current] { background: var(--color-foreground); color: var(--color-background); }
+    .vu-site-end { --vu-footer: 262px; }
+    .vu-site-world > .vu-product-drawing-control { right: 9px; }
     .vu-site-footer { gap: 20px; }
-    .vu-site-footer-links { width: 100%; margin-left: 0; }
-    .vu-site-footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
-    .vu-site-legal { padding-block: 48px 60px; }
+    .vu-site-footer-links { display: grid; grid-template-columns: 1fr 1fr; gap: 0; width: 100%; margin-left: 0; }
+    .vu-site-footer-links a { display: flex; align-items: center; justify-content: center; min-height: 48px; margin: 0 -1px -1px 0; padding-inline: 6px; border: 1px solid var(--color-muted-foreground); background: var(--color-background); text-align: center; }
+    .vu-site-footer-links span { grid-column: 1 / -1; padding-top: 18px; }
+  }
+  @media (max-width: 430px) {
+    .vu-site-nav { font-size: 13px; }
   }
 }
