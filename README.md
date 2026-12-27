@@ -39,8 +39,8 @@ import { ViereGlyph, ViereWordmark } from "@viere/ui";
 <ViereGlyph className="h-4 w-4" />   // dekorativ
 ```
 
-Das V erbt `currentColor`, das Quadrat liest `--color-primary`. Das Zeichen
-passt sich damit jedem Textkontext und beiden Modi an, ohne Varianten.
+Das Zeichen erbt `currentColor` und passt sich damit jedem Textkontext und
+beiden Modi an, ohne Varianten.
 
 **Zeichnungen** — die Produktgrafik für die öffentlichen Seiten, die technische Zeichnung für
 Leerzustände:
@@ -53,15 +53,15 @@ Leerzustände:
 import { ProductDrawing, TechnicalDrawing } from "@viere/ui";
 
 <ProductDrawing product="platform" />   // Torus wie im Kopf von platform.html
-<ProductDrawing product="relais" />     // Kugel mit Modellwahl wie in relais.html
+<ProductDrawing product="relais" />     // Linienbündel wie im Kopf von relais.html
 <TechnicalDrawing />                    // .drawing-illustration
 ```
 
-`ProductDrawing` übernimmt Geometrie, Striche und Drehtempo aus `website/Frontend/drawings.js`
-und dreht nur, solange die Grafik zu sehen ist und der Tab vorn liegt (`requestAnimationFrame`
-am DOM, kein React-Rendern je Bild). Darunter steht eine Pause-Schaltfläche; bei
-`prefers-reduced-motion: reduce` bleibt ein Standbild, und die Schaltfläche entfällt. Im
-`aside` von `SiteSplit` steht sie unter dem Lead und entfällt unter 700 px.
+`ProductDrawing` zeichnet dieselben Formen wie `torus` und `buendel` in
+`website/Frontend/formen.js`; wer sie dort ändert, zieht sie hier nach. Sie bewegt sich nur,
+solange sie zu sehen ist und der Tab vorn liegt. Darunter steht eine Pause-Schaltfläche, bei
+`prefers-reduced-motion: reduce` bleibt ein Standbild. Im `aside` von `SiteSplit` steht sie unter
+dem Lead und entfällt unter 700 px.
 
 **App-Rahmen** für Plattform und Relais — Seitenleiste, mobiles Menü, Seitenkopf
 und Inhaltsbereich, in `globals.css` nach den Token:

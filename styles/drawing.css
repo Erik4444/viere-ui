@@ -7,8 +7,8 @@
   .drawing-empty { border-block: 1px solid var(--color-border); border-inline: 0; border-radius: 0; }
 
   /* Produktgrafik; die Pause-Schaltfläche steht wie auf der Website rechts darunter. */
-  .vu-product-drawing { display: flex; flex-direction: column; color: var(--color-foreground); }
-  .vu-product-drawing > svg { display: block; width: 100%; height: auto; }
+  .vu-product-drawing { display: flex; flex-direction: column; max-width: 480px; color: var(--color-foreground); }
+  .vu-product-drawing > canvas { display: block; width: 100%; aspect-ratio: 480 / 340; }
   .vu-product-drawing-control {
     display: grid;
     place-items: center;

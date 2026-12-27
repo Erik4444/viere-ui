@@ -53,7 +53,7 @@
     font-weight: 600;
     letter-spacing: -.045em;
   }
-  .vu-site-brand svg { flex: none; width: 36px; height: 36px; margin-left: -4px; }
+  .vu-site-brand svg { flex: none; width: 32px; height: 32px; }
   .vu-site-nav { display: flex; align-items: center; gap: 34px; font-size: 14px; }
   .vu-site-nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
   .vu-site-nav a:hover, .vu-site-nav a[aria-current] { color: var(--color-primary); }

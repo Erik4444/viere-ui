@@ -21,6 +21,7 @@ const NAV: Array<{ product?: SiteProduct; label: string; href: string }> = [
   { product: "platform", label: PRODUCT_NAME.platform, href: `${WEBSITE}/en/platform.html` },
   { product: "relais", label: PRODUCT_NAME.relais, href: `${WEBSITE}/en/relais.html` },
   { label: "Cybersecurity", href: `${WEBSITE}/en/sicherheit.html` },
+  { label: "Contact", href: `${WEBSITE}/en/kontakt.html` },
 ];
 
 function SiteBrand() {

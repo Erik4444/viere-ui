@@ -1,130 +1,144 @@
 "use client";
 
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { SiteProduct } from "./site.js";
 
 /**
- * Die Grafik aus dem Kopf der Produktseiten von viere.tech: der Torus der Plattform
- * (platform.html) und die Kugel mit Modellwahl von Relais (relais.html). Geometrie, Striche und
- * Drehtempo wie in website/Frontend/drawings.js, so wie die Grafik beim Laden steht — die
- * Neigung und die wandernde Hervorhebung beim Scrollen entfallen, die Seiten der Apps scrollen
- * kaum. Die Kugel steht auf der Website still; hier dreht sie im Tempo der Schale aus
- * drawings.js, damit beide Produkte gleich wirken.
+ * Die bewegte Form aus dem Kopf der Produktseiten von viere.tech: der Torus der Plattform und das
+ * Linienbündel von Relais. Rechnung, Striche und Tempo wie `torus` und `buendel` in
+ * website/Frontend/formen.js, nur ohne Reaktion auf Maus und Scrollen. Beide laufen nach der Uhr,
+ * deshalb steht die Form nach dem Wechsel von der Website so da wie zuvor.
  *
- * Gedreht wird per requestAnimationFrame direkt am DOM, ohne React-Rendern, und nur, solange die
- * Grafik zu sehen ist und der Tab vorn liegt. Bei `prefers-reduced-motion: reduce` steht sie
- * still, und die Pause-Schaltfläche entfällt. Gestaltet über `@viere/ui/drawing.css`; Linien in
- * `currentColor`, die Auswahl in `--color-primary`.
+ * Gezeichnet wird nur, solange die Form zu sehen ist und der Tab vorn liegt. Bei
+ * `prefers-reduced-motion: reduce` steht sie still, und die Pause-Schaltfläche entfällt. Linien in
+ * `currentColor`, die Auswahl in `--color-primary`, Maße in `@viere/ui/drawing.css`.
  */
 
+const { cos, sin, min, max } = Math;
 const TAU = 2 * Math.PI;
-/** Etwa 30 Bilder je Sekunde wie auf der Website; mehr sieht man der langsamen Drehung nicht an. */
-const FRAME_MS = 30;
-/** Nach einem Hänger dreht sie weiter, statt zu springen. */
-const MAX_STEP_MS = 100;
+/** Standbild bei reduzierter Bewegung: ein Zeitpunkt, zu dem beide Formen gut stehen. */
+const STILL_MS = 5200;
+/** Die Linien werden nach Tiefe auf so viele Striche verteilt: hinten blass, vorn kräftig. */
+const DEPTHS = 7;
 
-const round = (value: number): number => Math.round(value * 100) / 100;
-
-/** Torus: Ring 0,87, Rohr 0,32, Achse senkrecht zur Ebene; Projektion wie in drawings.js. */
-const project = (x: number, y: number, z: number): string =>
-  `${round(300 + 155 * (0.86 * x + 0.5 * y))},${round(215 + 75 * (0.28 * x - 0.48 * y) - 145 * z)}`;
-const STEPS = Array.from({ length: 181 }, (_, i) => (i * TAU) / 180);
-/** Querschnitt des Rohrs je Schritt: Abstand von der Achse und Höhe. */
-const TUBE = STEPS.map((v) => [0.87 + 0.32 * Math.cos(v), 0.32 * Math.sin(v)] as const);
-
-/** Schnitte durch das Rohr; sie wandern beim Drehen um die Achse. */
-const torusMeridians = (turn: number): string[] =>
-  Array.from({ length: 32 }, (_, k) => {
-    const u = (k * TAU) / 32 - turn;
-    const cos = Math.cos(u);
-    const sin = Math.sin(u);
-    return TUBE.map(([radius, z]) => project(radius * cos, radius * sin, z)).join(" ");
-  });
-
-/** Ringe um die Achse: Die Drehung verschiebt nur ihren Anfangspunkt, also bleiben sie stehen. */
-const TORUS_RINGS = Array.from({ length: 18 }, (_, k) => {
-  const [radius, z] = [0.87 + 0.32 * Math.cos((k * TAU) / 18), 0.32 * Math.sin((k * TAU) / 18)];
-  return STEPS.map((u) => project(radius * Math.cos(u), radius * Math.sin(u), z)).join(" ");
-});
-const TORUS_START = torusMeridians(0);
-
-/**
- * Die Meridiane der Website, 82, 59 und 32 breit, sind Großkreise bei 0°, ±44° und ±67°; beim
- * Drehen um die Hochachse ändert sich nur ihre Breite. Mindestens ein Hauch, weil `rx="0"` die
- * Ellipse ausblendet, statt sie als Strich zu zeigen.
- */
-const SPHERE_MERIDIANS = [82, 59, 32].flatMap((width) => {
-  const angle = Math.acos(width / 82);
-  return angle ? [angle, -angle] : [0];
-});
-const sphereMeridians = (turn: number): string[] =>
-  SPHERE_MERIDIANS.map((angle) => String(round(Math.max(0.01, 82 * Math.abs(Math.cos(angle + turn))))));
-const SPHERE_START = sphereMeridians(0);
-
-/** Was sich dreht: Bogenmaß je Millisekunde wie in drawings.js und das Attribut der bewegten Linien. */
-const SPIN: Record<SiteProduct, { rate: number; attribute: string; lines: (turn: number) => string[] }> = {
-  platform: { rate: 0.00015, attribute: "points", lines: torusMeridians },
-  relais: { rate: 0.00012, attribute: "rx", lines: sphereMeridians },
+type Point = readonly [number, number, number];
+type Figure = {
+  lines: Point[][];
+  accent: Point[];
+  /** Punkt im Raum auf die Fläche; der dritte Wert ist die Tiefe von -1 (vorn) bis 1 (hinten). */
+  place: (point: Point) => Point;
+  back: number;
+  front: number;
 };
 
-type ArtProps = { moving: RefObject<SVGGElement | null> };
+const mix = (a: number, b: number, t: number): number => a + (b - a) * t;
+/** n Stücke mit beiden Enden. */
+const open = <T,>(n: number, at: (t: number) => T): T[] => Array.from({ length: n + 1 }, (_, i) => at(i / n));
+/** Einmal herum, ohne das doppelte Ende. */
+const round = <T,>(n: number, at: (t: number) => T): T[] => Array.from({ length: n }, (_, i) => at(i / n));
 
-/** Hervorgehoben ist der äußere Ring, wie auf der Website beim Laden. */
-function PlatformArt({ moving }: ArtProps) {
-  return (
-    <svg viewBox="0 85 600 256" fill="none" aria-hidden="true" focusable="false">
-      <g ref={moving} stroke="currentColor" strokeWidth=".65" strokeOpacity=".5">
-        {TORUS_START.map((points, i) => (
-          <polyline key={i} points={points} />
-        ))}
-      </g>
-      {TORUS_RINGS.map((points, i) =>
-        i === 0 ? (
-          <polyline key={i} points={points} stroke="var(--color-primary)" strokeWidth="1.8" />
-        ) : (
-          <polyline key={i} points={points} stroke="currentColor" strokeWidth=".8" strokeOpacity=".55" />
-        ),
-      )}
-      <path d="M40 105v16m-8-8h16M560 305v16m-8-8h16" stroke="currentColor" strokeWidth=".8" strokeOpacity=".5" />
-    </svg>
-  );
+function rotate([x, y, z]: Point, ax: number, ay: number, az: number): Point {
+  const y1 = y * cos(ax) - z * sin(ax);
+  const z1 = y * sin(ax) + z * cos(ax);
+  const x1 = x * cos(ay) + z1 * sin(ay);
+  return [x1 * cos(az) - y1 * sin(az), x1 * sin(az) + y1 * cos(az), z1 * cos(ay) - x * sin(ay)];
 }
 
-/** Das Netz liegt als Gruppe unter einer Deckkraft, damit sich deckende Linien nicht abdunkeln. */
-function RelaisArt({ moving }: ArtProps) {
-  return (
-    <svg viewBox="0 0 560 300" fill="none" aria-hidden="true" focusable="false">
-      <g stroke="currentColor" strokeWidth=".75" opacity=".4">
-        <path d="M46 36h22m-11-11v22m439 214h22m-11-11v22M56 150h450" strokeDasharray="2 4" />
-        <ellipse cx="277" cy="150" rx="82" ry="109" />
-        <g ref={moving}>
-          {SPHERE_START.map((rx, i) => (
-            <ellipse key={i} cx="277" cy="150" rx={rx} ry="109" />
-          ))}
-        </g>
-        <ellipse cx="277" cy="150" rx="82" ry="78" />
-        <ellipse cx="277" cy="150" rx="82" ry="45" />
-        <path d="M277 41v218M195 150h164M238 30h79M238 271h79" strokeDasharray="3 5" />
-      </g>
-      <g stroke="var(--color-muted-foreground)" strokeWidth="1.1">
-        <path d="M71 150h73c48 0 48-75 100-75h93c36 0 51-24 86-24h55" />
-        <path d="M71 150h73c48 0 48 75 100 75h93c36 0 51 24 86 24h55" />
-        <path d="M71 150h73c48 0 53-40 100-40h93c36 0 52-13 86-13h55" />
-        <path d="M71 150h73c48 0 53 40 100 40h93c36 0 52 13 86 13h55" />
-        <path d="M478 45h19v12h-19zm0 46h19v12h-19zm0 106h19v12h-19zm0 46h19v12h-19z" fill="var(--color-background)" />
-        <circle cx="65" cy="150" r="6" fill="var(--color-background)" />
-      </g>
-      <path
-        d="M71 150h73c48 0 53-22 100-22h93c36 0 52 22 86 22h55"
-        stroke="var(--color-primary)"
-        strokeWidth="2.7"
-        strokeLinecap="round"
-      />
-      <circle cx="277" cy="128" r="5" fill="var(--color-background)" stroke="var(--color-primary)" strokeWidth="2" />
-      <path d="M478 144h19v12h-19z" fill="var(--color-background)" stroke="var(--color-primary)" strokeWidth="1.7" />
-      <path d="M50 249h14m-7-7v14m443-222h14m-7-7v14" stroke="currentColor" strokeWidth=".9" strokeOpacity=".6" />
-    </svg>
-  );
+function torus(width: number, height: number, time: number): Figure {
+  const tube = 0.4;
+  const scale = min(width / 2.95, height / 2.1);
+  const turn = time * 0.00016;
+  const at = (u: number, v: number): Point => {
+    const radius = 1 + tube * cos(v);
+    return [radius * cos(u), radius * sin(u), tube * sin(v)];
+  };
+  return {
+    lines: [
+      ...round(76, (i) => open(40, (v) => at(i * TAU + turn, v * TAU))),
+      ...round(22, (i) => open(170, (u) => at(u * TAU, i * TAU))),
+    ],
+    accent: open(160, (u) => at(u * TAU, 0.15 + 0.5 * sin(time * 0.0003))),
+    place: (point) => {
+      const [x, y, z] = rotate(point, 1.12, 0.3, 0.22);
+      return [width / 2 + scale * x * 1.02, height / 2 + scale * y, z / 1.4];
+    },
+    back: 0.1,
+    front: 0.72,
+  };
+}
+
+function bundle(width: number, height: number, time: number): Figure {
+  const count = 96;
+  const scale = min(width / 3.95, height / 2.6);
+  const end = (u: number, side: number): Point => [side * 1.5, cos(u), sin(u)];
+  const line = (i: number): Point[] => {
+    const angle = (i * TAU) / count + time * 0.00018;
+    const from = end(angle, -1);
+    const to = end(angle + 2.45, 1);
+    return open(26, (t) => [mix(from[0], to[0], t), mix(from[1], to[1], t), mix(from[2], to[2], t)]);
+  };
+  return {
+    lines: [...round(count, (t) => line(t * count)), ...[-1, 1].map((side) => open(120, (u) => end(u * TAU, side)))],
+    accent: line((time * 0.0008) % count),
+    place: (point) => {
+      const [x, y, z] = rotate(point, 0.1, 0.42, -0.1);
+      return [width / 2 + scale * x, height / 2 + scale * y, z];
+    },
+    back: 0.12,
+    front: 0.78,
+  };
+}
+
+const FIGURES: Record<SiteProduct, typeof torus> = { platform: torus, relais: bundle };
+
+function draw(canvas: HTMLCanvasElement, product: SiteProduct, time: number): void {
+  const context = canvas.getContext("2d");
+  const { clientWidth: width, clientHeight: height } = canvas;
+  if (!context || !width || !height) return;
+  const density = min(2, window.devicePixelRatio || 1);
+  const [pixelWidth, pixelHeight] = [Math.round(width * density), Math.round(height * density)];
+  if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
+    canvas.width = pixelWidth;
+    canvas.height = pixelHeight;
+  }
+  // Jedes Mal gelesen, damit ein Wechsel zwischen hell und dunkel sofort ankommt.
+  const style = getComputedStyle(canvas);
+  const { lines, accent, place, back, front } = FIGURES[product](width, height, time);
+
+  const paths = Array.from({ length: DEPTHS }, () => new Path2D());
+  for (const line of lines) {
+    let before: Point | null = null;
+    let last = -1;
+    for (const point of line) {
+      const here = place(point);
+      if (before) {
+        const depth = min(DEPTHS - 1, max(0, Math.floor(((1 - (before[2] + here[2]) / 2) / 2) * DEPTHS)));
+        if (depth !== last) paths[depth]?.moveTo(before[0], before[1]);
+        paths[depth]?.lineTo(here[0], here[1]);
+        last = depth;
+      }
+      before = here;
+    }
+  }
+
+  context.setTransform(density, 0, 0, density, 0, 0);
+  context.clearRect(0, 0, width, height);
+  context.lineJoin = context.lineCap = "round";
+  context.strokeStyle = style.color;
+  context.lineWidth = 0.95;
+  paths.forEach((path, i) => {
+    context.globalAlpha = mix(back, front, (i / (DEPTHS - 1)) ** 1.4);
+    context.stroke(path);
+  });
+  context.globalAlpha = 1;
+  context.strokeStyle = style.getPropertyValue("--color-primary").trim() || style.color;
+  context.lineWidth = 2.6;
+  context.beginPath();
+  for (const point of accent) {
+    const [x, y] = place(point);
+    context.lineTo(x, y);
+  }
+  context.stroke();
 }
 
 const PauseIcon = () => (
@@ -140,73 +154,71 @@ const PlayIcon = () => (
 );
 
 /**
- * Die drehende Produktgrafik mit Pause-Schaltfläche darunter, etwa unter dem Lead der
- * Anmeldung (`<SiteSplit aside={<ProductDrawing product="platform" />}>`).
+ * Die bewegte Form mit Pause-Schaltfläche darunter, etwa unter dem Lead der Anmeldung
+ * (`<SiteSplit aside={<ProductDrawing product="platform" />}>`).
  */
 export function ProductDrawing({ product, className }: { product: SiteProduct; className?: string }) {
-  const root = useRef<HTMLDivElement>(null);
-  const moving = useRef<SVGGElement>(null);
-  // Gedrehte Zeit in Millisekunden; überdauert Pausen und das Neuaufsetzen des Effekts.
-  const elapsed = useRef(0);
+  const surface = useRef<HTMLCanvasElement>(null);
+  /** Angehaltener Zeitpunkt; null, solange die Form der Uhr folgt. */
+  const held = useRef<number | null>(null);
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
-    const element = root.current;
-    const group = moving.current;
-    if (!element || !group) return;
-    const { rate, attribute, lines } = SPIN[product];
-    const nodes = Array.from(group.children);
+    const canvas = surface.current;
+    if (!canvas) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let visible = false;
     let frame = 0;
-    let last: number | null = null;
 
-    const draw = () => {
-      const turn = reduced.matches ? 0 : elapsed.current * rate;
-      lines(turn).forEach((value, i) => nodes[i]?.setAttribute(attribute, value));
+    const paint = () => {
+      const now = Date.now() % 1e7;
+      if (paused) held.current ??= now;
+      else held.current = null;
+      draw(canvas, product, reduced.matches ? STILL_MS : (held.current ?? now));
     };
-    const tick = (now: number) => {
+    const tick = () => {
       frame = requestAnimationFrame(tick);
-      last ??= now;
-      if (now - last < FRAME_MS) return;
-      elapsed.current += Math.min(now - last, MAX_STEP_MS);
-      last = now;
-      draw();
+      paint();
     };
     const update = () => {
       const run = visible && !paused && !document.hidden && !reduced.matches;
-      if (run && !frame) {
-        last = null;
-        frame = requestAnimationFrame(tick);
-      } else if (!run && frame) {
+      if (run && !frame) frame = requestAnimationFrame(tick);
+      else if (!run) {
         cancelAnimationFrame(frame);
         frame = 0;
+        paint();
       }
     };
-    const onReducedChange = () => {
-      draw();
-      update();
-    };
 
-    const observer = new IntersectionObserver((entries) => {
+    const seen = new IntersectionObserver((entries) => {
       visible = entries[entries.length - 1]?.isIntersecting ?? false;
       update();
     });
-    observer.observe(element);
+    // Im Stillstand muss auch ein Wechsel von Größe oder Farbschema neu zeichnen.
+    const resized = new ResizeObserver(paint);
+    const theme = new MutationObserver(paint);
+    const scheme = window.matchMedia("(prefers-color-scheme: dark)");
+    seen.observe(canvas);
+    resized.observe(canvas);
+    theme.observe(document.documentElement, { attributes: true });
+    scheme.addEventListener("change", paint);
+    reduced.addEventListener("change", update);
     document.addEventListener("visibilitychange", update);
-    reduced.addEventListener("change", onReducedChange);
     return () => {
-      observer.disconnect();
+      seen.disconnect();
+      resized.disconnect();
+      theme.disconnect();
+      scheme.removeEventListener("change", paint);
+      reduced.removeEventListener("change", update);
       document.removeEventListener("visibilitychange", update);
-      reduced.removeEventListener("change", onReducedChange);
       cancelAnimationFrame(frame);
     };
   }, [product, paused]);
 
-  const label = paused ? "Resume rotation" : "Pause rotation";
+  const label = paused ? "Resume motion" : "Pause motion";
   return (
-    <div ref={root} className={className ? `vu-product-drawing ${className}` : "vu-product-drawing"}>
-      {product === "platform" ? <PlatformArt moving={moving} /> : <RelaisArt moving={moving} />}
+    <div className={className ? `vu-product-drawing ${className}` : "vu-product-drawing"}>
+      <canvas ref={surface} aria-hidden="true" />
       <button
         type="button"
         className="vu-product-drawing-control"
