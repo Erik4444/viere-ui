@@ -19,9 +19,11 @@ export type SiteProduct = "platform" | "relais";
 const PRODUCT_NAME: Record<SiteProduct, string> = { platform: "Plattform", relais: "Relais" };
 
 const NAV: Array<{ product?: SiteProduct; label: string; href: string }> = [
+  { label: "Automation", href: `${WEBSITE}/en/automatisierung.html` },
+  { label: "AI", href: `${WEBSITE}/en/ki.html` },
+  { label: "Cybersecurity", href: `${WEBSITE}/en/sicherheit.html` },
   { product: "platform", label: PRODUCT_NAME.platform, href: `${WEBSITE}/en/platform.html` },
   { product: "relais", label: PRODUCT_NAME.relais, href: `${WEBSITE}/en/relais.html` },
-  { label: "Cybersecurity", href: `${WEBSITE}/en/sicherheit.html` },
   { label: "Contact", href: `${WEBSITE}/en/kontakt.html` },
 ];
 

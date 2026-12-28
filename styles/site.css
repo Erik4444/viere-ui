@@ -203,13 +203,16 @@
     .vu-site-wrap { width: calc(100% - 64px); }
     .vu-site-nav { gap: 20px; }
   }
+  @media (max-width: 900px) {
+    .vu-site-end { --vu-footer: 146px; } /* ab hier stehen Zeichen und Links untereinander */
+  }
   @media (max-width: 760px) {
     /* Untereinander stünde die Zeichnung vor dem Formular. */
     .vu-site-split { grid-template-columns: minmax(0, 1fr); gap: 45px; padding-block: 54px 60px; }
     .vu-site-aside { display: none; }
     .vu-site-lead { margin-top: 26px; }
     .vu-site-legal { padding-block: 54px 60px; }
-    /* Am Handy ist alles zum Tippen ein Knopf über die ganze Breite, wie auf der Website. */
+    /* Am Handy sind die Links in der Seite Knöpfe über die ganze Breite, wie auf der Website. Menü und Fußzeile bleiben ohne Rahmen. */
     .vu-site-actions { flex-direction: column; align-items: stretch; gap: 12px; }
     .vu-site-button, .vu-site .vu-site-ways .vu-site-link {
       display: flex;
@@ -230,19 +233,15 @@
     .vu-site-wrap { width: calc(100% - 40px); }
     .vu-site-header { min-height: 0; gap: 6px 18px; padding-block: 18px 20px; }
     .vu-site-brand { min-height: 44px; font-size: 21px; }
-    .vu-site-nav { gap: 0; width: 100%; }
-    .vu-site-nav a { flex: 1 1 auto; justify-content: center; min-height: 48px; padding-inline: 6px; border: 1px solid var(--color-foreground); }
-    .vu-site-nav a + a { margin-left: -1px; }
-    .vu-site-nav a[aria-current] { background: var(--color-foreground); color: var(--color-background); }
-    .vu-site-end { --vu-footer: 262px; }
+    .vu-site-nav { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 0 12px; width: 100%; font-size: 15px; }
+    .vu-site-end { --vu-footer: 216px; }
     /* neben dem Zeichen, darüber ist die Kugel zu schmal */
     .vu-site-world > .vu-product-drawing-control { right: 9px; bottom: calc(var(--vu-footer) - 76px); }
     .vu-site-footer { gap: 20px; }
-    .vu-site-footer-links { display: grid; grid-template-columns: 1fr 1fr; gap: 0; width: 100%; margin-left: 0; }
-    .vu-site-footer-links a { display: flex; align-items: center; justify-content: center; min-height: 48px; margin: 0 -1px -1px 0; padding-inline: 6px; border: 1px solid var(--color-muted-foreground); background: var(--color-background); text-align: center; }
-    .vu-site-footer-links span { grid-column: 1 / -1; padding-top: 18px; }
+    .vu-site-footer-links { gap: 0 20px; width: 100%; margin-left: 0; }
+    .vu-site-footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
   }
-  @media (max-width: 430px) {
-    .vu-site-nav { font-size: 13px; }
+  @media (max-width: 370px) {
+    .vu-site-end { --vu-footer: 260px; } /* die Links brauchen eine Zeile mehr */
   }
 }
