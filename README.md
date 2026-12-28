@@ -186,6 +186,9 @@ gewählt hat, bei dunklem Betriebssystem trotzdem die dunkle Palette.
 
 ## Stand
 
+`0.8.0` — Am Handy sind Menü und Fußzeile wieder ohne Rahmen. Im Seitenkopf stehen dieselben sechs Einträge wie auf
+viere.tech.
+
 `0.7.0` — Die Weltkugel am Seitenende steigt aus der Seite auf, die dunkle Fläche dahinter entfällt.
 `0.5.0` und `0.6.0`: VE-Zeichen, Seitenende mit Weltkugel, am Handy Knöpfe.
 `0.4.0`: Produktgrafik der Website für die öffentlichen Seiten (`ProductDrawing`): Torus der
