@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { ViereGlyph } from "./glyph.js";
+import { WorldDrawing } from "./product-drawing.js";
 
 /**
  * Rahmen der öffentlichen Seiten von Plattform und Relais — Anmeldung, Registrierung, Übergaben,
@@ -65,13 +66,16 @@ export function SiteFrame({
       <main id="content" className="vu-site-main" lang={lang}>
         {children}
       </main>
-      <footer className="vu-site-footer vu-site-wrap">
-        <SiteBrand />
-        <div className="vu-site-footer-links">
-          {links}
-          <span>© 2026 Viere Tech</span>
-        </div>
-      </footer>
+      <div className="vu-site-end">
+        <WorldDrawing />
+        <footer className="vu-site-footer vu-site-wrap">
+          <SiteBrand />
+          <div className="vu-site-footer-links">
+            {links}
+            <span>© 2026 Viere Tech</span>
+          </div>
+        </footer>
+      </div>
     </div>
   );
 }
