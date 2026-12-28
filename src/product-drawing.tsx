@@ -32,8 +32,8 @@ type Figure = {
   front: number;
   /** Höhe, in der die betonte Linie ausläuft; bei der Weltkugel steht dort die Fußzeile. */
   fade?: { from: number; to: number };
-  /** Der Rand der Weltkugel. */
-  rim?: { x: number; y: number; radius: number };
+  /** Die Weltkugel ist dunkel gefüllt, ihre Rundung ist die Kante zur hellen Seite. */
+  disc?: { x: number; y: number; radius: number };
 };
 
 const mix = (a: number, b: number, t: number): number => a + (b - a) * t;
@@ -97,7 +97,7 @@ function bundle(width: number, height: number, time: number): Figure {
 /** `footer`: so hoch steht die Fußzeile im Bild. */
 function world(width: number, height: number, time: number, footer: number): Figure {
   const radius = max(width * 0.74, height * 1.25);
-  const top = height * 0.17;
+  const top = 1;
   const turn = time * 0.00004 + 0.06;
   const at = (u: number, v: number): Point => [cos(v) * cos(u), sin(v), cos(v) * sin(u)];
   const end = height - footer;
@@ -115,7 +115,7 @@ function world(width: number, height: number, time: number, footer: number): Fig
     back: 0.1,
     front: 0.5,
     fade: { from: end - height * 0.3, to: end },
-    rim: { x: width / 2, y: top + radius, radius },
+    disc: { x: width / 2, y: top + radius, radius },
   };
 }
 
@@ -134,7 +134,7 @@ function draw(canvas: HTMLCanvasElement, shape: Shape, time: number): void {
   // Jedes Mal gelesen, damit ein Wechsel zwischen hell und dunkel sofort ankommt.
   const style = getComputedStyle(canvas);
   const footer = parseFloat(style.getPropertyValue("--vu-footer")) || 0;
-  const { lines, accent, place, back, front, fade, rim } = FIGURES[shape](width, height, time, footer);
+  const { lines, accent, place, back, front, fade, disc } = FIGURES[shape](width, height, time, footer);
 
   const paths = Array.from({ length: DEPTHS }, () => new Path2D());
   for (const line of lines) {
@@ -154,6 +154,13 @@ function draw(canvas: HTMLCanvasElement, shape: Shape, time: number): void {
 
   context.setTransform(density, 0, 0, density, 0, 0);
   context.clearRect(0, 0, width, height);
+  const ground = style.getPropertyValue("--color-background").trim();
+  if (disc) {
+    context.beginPath();
+    context.arc(disc.x, disc.y, disc.radius, Math.PI, TAU);
+    context.fillStyle = ground;
+    context.fill();
+  }
   context.lineJoin = context.lineCap = "round";
   context.strokeStyle = style.color;
   context.lineWidth = 0.95;
@@ -161,13 +168,6 @@ function draw(canvas: HTMLCanvasElement, shape: Shape, time: number): void {
     context.globalAlpha = mix(back, front, (i / (DEPTHS - 1)) ** 1.4);
     context.stroke(path);
   });
-  if (rim) {
-    context.globalAlpha = 0.7;
-    context.lineWidth = 1.1;
-    context.beginPath();
-    context.arc(rim.x, rim.y, rim.radius, Math.PI, TAU);
-    context.stroke();
-  }
   context.globalAlpha = 1;
   const color = style.getPropertyValue("--color-primary").trim() || style.color;
   if (fade) {
@@ -183,6 +183,18 @@ function draw(canvas: HTMLCanvasElement, shape: Shape, time: number): void {
     if (here) context.lineTo(here[0], here[1]);
   }
   context.stroke();
+  if (disc) {
+    // Hinter der Fußzeile treten die Linien zurück. Eine Maske im CSS nähme der Kugel auch die Füllung.
+    const cover = context.createLinearGradient(0, height - footer - 120, 0, height - footer * 0.5);
+    cover.addColorStop(0, "transparent");
+    cover.addColorStop(1, ground);
+    context.globalCompositeOperation = "source-atop";
+    context.globalAlpha = 0.78;
+    context.fillStyle = cover;
+    context.fillRect(0, 0, width, height);
+    context.globalCompositeOperation = "source-over";
+    context.globalAlpha = 1;
+  }
 }
 
 const PauseIcon = () => (
