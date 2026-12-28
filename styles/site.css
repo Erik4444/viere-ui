@@ -59,7 +59,8 @@
   .vu-site-nav a:hover, .vu-site-nav a[aria-current] { color: var(--color-primary); }
   .vu-site-main { flex: 1; }
 
-  /* Seitenende: dunkle Fläche mit der Weltkugel, die Fußzeile steht im Bild. */
+  /* Seitenende: Die Weltkugel steigt aus der Seite auf, die Fußzeile steht im Bild. Bei dieser Höhe trifft ihre Rundung
+     die Bildränder genau über der Fußzeile. */
   .vu-site-end {
     --vu-footer: 94px; /* so hoch ist die Fußzeile */
     --color-background: var(--color-deep);
@@ -69,32 +70,33 @@
     --color-ring: var(--color-deep-accent);
     position: relative;
     overflow: clip;
-    background: var(--color-background);
     color: var(--color-foreground);
   }
   .vu-site-world { color: var(--color-deep-line); }
   .vu-site-world > canvas {
     display: block;
     width: 100%;
-    height: calc(clamp(220px, 26vw, 430px) + var(--vu-footer));
-    margin-top: clamp(36px, 4vw, 64px);
-    mask-image: linear-gradient(#000 calc(100% - var(--vu-footer) - 150px), rgb(0 0 0 / .34) calc(100% - .7 * var(--vu-footer)), rgb(0 0 0 / .22));
+    height: calc(19.5vw + var(--vu-footer));
+    margin-top: clamp(0px, 1.5vw, 28px);
   }
   .vu-site-world > .vu-product-drawing-control {
     position: absolute;
-    right: max(41px, calc((100vw - 1320px) / 2 - 11px));
+    right: 10vw;
     bottom: calc(var(--vu-footer) + 4px);
     margin: 0;
   }
+  /* Die leere Fläche der Fußzeile lässt Klicks durch, am Handy liegt der Pause-Knopf darunter. */
   .vu-site-footer {
     position: absolute;
     inset: auto 0 0;
+    pointer-events: none;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 28px;
     padding-block: 32px;
   }
+  .vu-site-footer > * { pointer-events: auto; }
   .vu-site-footer .vu-site-brand { font-size: 18px; }
   .vu-site-footer-links {
     display: flex;
@@ -200,7 +202,6 @@
   @media (max-width: 1000px) {
     .vu-site-wrap { width: calc(100% - 64px); }
     .vu-site-nav { gap: 20px; }
-    .vu-site-world > .vu-product-drawing-control { right: 21px; }
   }
   @media (max-width: 760px) {
     /* Untereinander stünde die Zeichnung vor dem Formular. */
@@ -234,7 +235,8 @@
     .vu-site-nav a + a { margin-left: -1px; }
     .vu-site-nav a[aria-current] { background: var(--color-foreground); color: var(--color-background); }
     .vu-site-end { --vu-footer: 262px; }
-    .vu-site-world > .vu-product-drawing-control { right: 9px; }
+    /* neben dem Zeichen, darüber ist die Kugel zu schmal */
+    .vu-site-world > .vu-product-drawing-control { right: 9px; bottom: calc(var(--vu-footer) - 76px); }
     .vu-site-footer { gap: 20px; }
     .vu-site-footer-links { display: grid; grid-template-columns: 1fr 1fr; gap: 0; width: 100%; margin-left: 0; }
     .vu-site-footer-links a { display: flex; align-items: center; justify-content: center; min-height: 48px; margin: 0 -1px -1px 0; padding-inline: 6px; border: 1px solid var(--color-muted-foreground); background: var(--color-background); text-align: center; }

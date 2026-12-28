@@ -1,6 +1,6 @@
 # viere-ui
 
-Farben, Marke und gemeinsame Bausteine für Plattform, Relais, Backoffice und Website. Die Apps binden ein Tag ein (`github:Erik4444/viere-ui#v0.4.0`). Das Repo ist **öffentlich**.
+Farben, Marke und gemeinsame Bausteine für Plattform, Relais, Backoffice und Website. Die Apps binden ein Tag ein (`github:Erik4444/viere-ui#v0.7.0`). Das Repo ist **öffentlich**.
 
 ```bash
 npm run check     # Typen, Kontrast und Drift der erzeugten Dateien

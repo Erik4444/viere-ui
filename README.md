@@ -186,7 +186,9 @@ gewählt hat, bei dunklem Betriebssystem trotzdem die dunkle Palette.
 
 ## Stand
 
-`0.4.0` — Produktgrafik der Website für die öffentlichen Seiten (`ProductDrawing`): Torus der
+`0.7.0` — Die Weltkugel am Seitenende steigt aus der Seite auf, die dunkle Fläche dahinter entfällt.
+`0.5.0` und `0.6.0`: VE-Zeichen, Seitenende mit Weltkugel, am Handy Knöpfe.
+`0.4.0`: Produktgrafik der Website für die öffentlichen Seiten (`ProductDrawing`): Torus der
 Plattform, Kugel mit Modellwahl von Relais, drehend und anzuhalten; `SiteSplit` blendet `aside`
 unter 700 px aus, `.drawing-login` entfällt. `0.3.1`: der Produktname heißt überall „Plattform“. `0.3.0`: öffentliche
 Seiten der Apps im Stil der Website (`SiteFrame`, `site.css`). Davor `0.2.0`:
